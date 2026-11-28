@@ -319,36 +319,20 @@
     font-size: var(--side-action-font);
   }
 
+  .table-footer .controls:has(.round-outcome) {
+    --zone-cut: var(--zone-dialog-cut);
+  }
+
   .table-footer .round-outcome {
     position: absolute;
     z-index: 1;
     inset: 1px;
-    isolation: isolate;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     gap: clamp(7px, calc(var(--phone-height) * .03), 13px);
     overflow: hidden;
     padding: clamp(8px, calc(var(--phone-height) * .038), 16px);
-    background:
-      radial-gradient(ellipse at 14% 0%, #084d5b7d, transparent 58%),
-      radial-gradient(ellipse at 100% 100%, #4c214666, transparent 57%),
-      linear-gradient(145deg, #05232f, #061923 65%, #111528);
     pointer-events: none;
-  }
-
-  .round-outcome::before {
-    content: "♠" / "";
-    position: absolute;
-    z-index: -1;
-    inset-block-start: 12%;
-    inset-inline-end: -.26em;
-    rotate: 14deg;
-    color: transparent;
-    background: linear-gradient(150deg, #196d7e91, #0d3748 58%, #0b2432);
-    background-clip: text;
-    font: 700 clamp(108px, calc(var(--phone-height) * .67), 254px) / .9 Georgia, serif;
-    -webkit-text-stroke: 1px #308b9b39;
-    opacity: .7;
   }
 
   .round-outcome-summary {
@@ -404,9 +388,16 @@
   }
 
   .round-award-winner {
+    overflow: hidden;
     color: #fff4dd;
     font-size: clamp(21px, min(21cqi, calc(var(--side-table-height) * .145)), 44px);
     font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .round-award-winner > span {
+    display: block;
+    inline-size: max-content;
   }
 
   .round-award-hand {
@@ -444,11 +435,6 @@
       radial-gradient(ellipse closest-side, #f7bc3b 0 65%, #c8871c 66% 72%, #ffd77a 73% 77%, transparent 78%),
       repeating-conic-gradient(from -8deg, #fff6d6 0 13deg, #ffd472 13deg 21deg, #a56411 22deg 41deg, #e7ac42 42deg 45deg);
     box-shadow: 0 2px #e6ac3e, 0 4px #9c5d13;
-  }
-
-  .round-outcome:has(.round-outcome-multiple)::before {
-    inset-block-start: 4%;
-    font-size: clamp(70px, calc(var(--phone-height) * .39), 145px);
   }
 
   .round-outcome-multiple {
@@ -513,9 +499,6 @@
 
   .round-outcome-multiple .round-award-winner {
     font-size: clamp(11px, 8.2cqi, 17px);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .round-outcome-multiple .round-award-amount {

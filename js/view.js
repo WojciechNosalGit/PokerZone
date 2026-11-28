@@ -270,6 +270,18 @@ const pokerView = (() => {
     for (const outline of button.querySelectorAll('.next-hand-outline path')) outline.setAttribute('d', path);
   }
 
+  function layoutRoundOutcome(button) {
+    if (button.querySelector('.next-hand-outline')) layoutNextHandOutline(button);
+    for (const winner of button.parentElement.querySelectorAll('.round-award-winner')) {
+      const available = winner.clientWidth;
+      if (!available) continue;
+      const name = winner.firstElementChild;
+      name.style.fontSize = '';
+      const width = name.offsetWidth;
+      if (width >= available) name.style.fontSize = `${(available - 1) / width}em`;
+    }
+  }
+
   function roundOutcomeSummaryHTML(state, payouts) {
     const awards = (state.payouts ?? payouts).filter(([, amount]) => amount > 0).sort((a, b) => b[1] - a[1]);
     if (!awards.length) {
@@ -290,7 +302,7 @@ const pokerView = (() => {
          const reason = showdown ? hand || 'Showdown' : 'Po foldzie';
          return `<li class="round-award">
            ${multiple ? `<span class="seat-avatar round-award-avatar" data-award-seat="${id}" aria-hidden="true"></span>` : ''}
-           <strong class="round-award-winner">${escapeHTML(winner.name)}</strong>
+           <strong class="round-award-winner"><span>${escapeHTML(winner.name)}</span></strong>
            ${multiple ? '' : `<span class="round-award-hand"><span aria-hidden="true">${showdown ? '♠' : '↪'}</span> ${reason}</span>`}
            <strong class="round-award-amount">${multiple ? '' : '<span class="bankroll-icon" aria-hidden="true"></span>'}+${money(amount)}<span class="zone-visually-hidden"> żetonów</span></strong>
          </li>`;
@@ -409,8 +421,8 @@ const pokerView = (() => {
   function createView(root, game, openProfile, { nextHand = game.startHand, replay, advanceOverview } = {}) {
     const find = selector => root.querySelector(selector);
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const outlineResize = typeof ResizeObserver === 'function'
-      ? new ResizeObserver(entries => entries.forEach(({ target }) => layoutNextHandOutline(target))) : null;
+    const outcomeResize = typeof ResizeObserver === 'function'
+      ? new ResizeObserver(entries => entries.forEach(({ target }) => layoutRoundOutcome(target))) : null;
     function positionOverview(spotlight, bubble = find('.tutorial-overview')) {
       bubble?.style.setProperty('--spotlight-height', `${spotlight.offsetHeight}px`);
     }
@@ -461,9 +473,12 @@ const pokerView = (() => {
       });
       const nextButton = find('#nextHand');
       if (nextButton) {
-        if (nextButton.querySelector('.next-hand-outline')) {
-          layoutNextHandOutline(nextButton);
-          outlineResize?.observe(nextButton);
+        layoutRoundOutcome(nextButton);
+        outcomeResize?.observe(nextButton);
+        if (document.fonts.status === 'loading') {
+          void document.fonts.ready.then(() => {
+            if (nextButton.isConnected) layoutRoundOutcome(nextButton);
+          });
         }
         nextButton.addEventListener('click', () => {
           const { phase } = game.getState();
@@ -553,7 +568,7 @@ const pokerView = (() => {
       cancelAnimationFrame(clockFrame);
       overviewResize?.disconnect();
       if (!state || state.phase === 'left') {
-        outlineResize?.disconnect();
+        outcomeResize?.disconnect();
         previousSessionId = undefined;
         previousPhase = undefined;
         root.replaceChildren();
@@ -600,7 +615,7 @@ const pokerView = (() => {
       const overview = tutorial?.overview;
       const finishingOverview = tutorial && !overview && find('.tutorial-overview');
       const percent = count => stats.hands ? Math.round(count / stats.hands * 100) + '%' : '—';
-      outlineResize?.disconnect();
+      outcomeResize?.disconnect();
       const seats = state.players.map(seat => tableSeatHTML(seat, state, !tutorial, online?.clock)).join('');
       const controls = controlsHTML(state, {
         pot, min: game.minRaiseTo(), outgoing, returning: Boolean(departingOutcome), returningWagers, enteringPresets, tutorial, online, payouts

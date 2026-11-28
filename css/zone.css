@@ -6,6 +6,7 @@
   --zone-selected-text: #ffda88;
   --zone-line: #245369;
   --zone-ink: #061620;
+  --zone-dialog-cut: 17px;
 }
 
 body {
@@ -274,7 +275,7 @@ body {
 }
 
 .setup-dialog.zone-dialog {
-  --zone-cut: 17px;
+  --zone-cut: var(--zone-dialog-cut);
   --dialog-padding: clamp(18px, 3vw, 29px);
   width: min(590px, calc(100% - 28px));
   max-block-size: calc(100% - 24px);
