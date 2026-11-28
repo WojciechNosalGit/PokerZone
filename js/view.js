@@ -2,7 +2,7 @@
 
 const pokerView = (() => {
   const { formatAmount: money, displayName, wagerKind, nextHandDelay } = pokerGame;
-  const { currentHandScore, handNames } = pokerCards;
+  const { currentHandScore, rank5, handNames } = pokerCards;
   const streetNames = { preflop: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River', showdown: 'Showdown' };
   const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const escapeHTML = value => String(value).replace(/[&<>"']/g, char => htmlEntities[char]);
@@ -276,20 +276,26 @@ const pokerView = (() => {
     }
     const showdown = state.street === 'showdown';
     const multiple = awards.length > 1;
+    const boardHand = multiple && state.board.length === 5 ? describeScore(rank5(state.board)) : '';
+    const splitPot = multiple ? awards.reduce((total, [, amount]) => total + amount, 0) : 0;
     return `<div class="round-outcome-summary${multiple ? ' round-outcome-multiple' : ''}" role="status">
-     <h2 class="round-outcome-heading"><span aria-hidden="true">🏆</span> ${multiple ? 'Zwycięzcy' : 'Zwycięzca'}</h2>
+     <h2 class="round-outcome-heading"><span aria-hidden="true">🏆</span> ${multiple ? 'Podział puli' : 'Zwycięzca'}</h2>
+     ${multiple ? `<p class="round-split-pot"><span class="bankroll-icon" aria-hidden="true"></span> Pula ${money(splitPot)}</p>` : ''}
      <ul class="round-awards" role="list" aria-label="Wynik rozdania">
        ${awards.map(([id, amount]) => {
          const winner = state.players[id];
-         const hand = showdown && winner.hand.every(Boolean) ? describeHand(winner.hand, state.board) : '';
+         const hand = !multiple && showdown && winner.hand.every(Boolean)
+           ? describeScore(currentHandScore(winner.hand, state.board)) : '';
          const reason = showdown ? hand || 'Showdown' : 'Po foldzie';
          return `<li class="round-award">
+           ${multiple ? `<span class="seat-avatar round-award-avatar" data-award-seat="${id}" aria-hidden="true"></span>` : ''}
            <strong class="round-award-winner">${escapeHTML(winner.name)}</strong>
-           <span class="round-award-hand"><span aria-hidden="true">${showdown ? '♠' : '↪'}</span> ${reason}</span>
-           <strong class="round-award-amount"><span class="bankroll-icon" aria-hidden="true"></span>+${money(amount)}<span class="zone-visually-hidden"> żetonów</span></strong>
+           ${multiple ? '' : `<span class="round-award-hand"><span aria-hidden="true">${showdown ? '♠' : '↪'}</span> ${reason}</span>`}
+           <strong class="round-award-amount">${multiple ? '' : '<span class="bankroll-icon" aria-hidden="true"></span>'}+${money(amount)}<span class="zone-visually-hidden"> żetonów</span></strong>
          </li>`;
        }).join('')}
      </ul>
+     ${boardHand ? `<p class="round-board-hand"><span aria-hidden="true">♠</span> <span>Układ na stole: <strong>${boardHand}</strong></span></p>` : ''}
    </div>`;
   }
 
@@ -385,8 +391,7 @@ const pokerView = (() => {
     return `<strong>Twoja kolej.</strong> Wybierz ruch. Do sprawdzenia: <strong>${money(toCall)}</strong>`;
   }
 
-  function describeHand(hand, board, includeRanks = false) {
-    const score = currentHandScore(hand, board);
+  function describeScore(score, includeRanks = false) {
     if (!score) return '';
     const [kind, high, second] = score;
     if (kind === 8 && high === 14) return 'Poker królewski';
@@ -396,7 +401,7 @@ const pokerView = (() => {
   }
 
   function handStatusHTML(hand, board) {
-    const name = describeHand(hand, board, true);
+    const name = describeScore(currentHandScore(hand, board), true);
     return name ? `<span class="table-corner hand-status">Układ <strong>${name}</strong></span>` : '';
   }
 
@@ -629,6 +634,9 @@ const pokerView = (() => {
  ${online ? '' : '<p class="hint log-analysis">Equity to szacowany udział w puli. Pot odds to koszt sprawdzenia w stosunku do puli po sprawdzeniu.</p>'}
  </section></aside></div>`;
       pokerAvatars.setAvatar(find('.hero-seat .seat-avatar'), player.avatar);
+      for (const avatar of root.querySelectorAll('.round-award-avatar')) {
+        pokerAvatars.setAvatar(avatar, state.players[Number(avatar.dataset.awardSeat)].avatar);
+      }
       if (overview) {
         const spotlight = find(`.${overview.target}`);
         const bubble = find('.tutorial-overview');

@@ -386,12 +386,12 @@
     white-space: nowrap;
   }
 
-  .round-award-amount .bankroll-icon {
+  :is(.round-award-amount, .round-split-pot) .bankroll-icon {
     inline-size: var(--award-coin-size);
     block-size: calc(var(--award-coin-size) * .81);
   }
 
-  .round-award-amount .bankroll-icon::before {
+  :is(.round-award-amount, .round-split-pot) .bankroll-icon::before {
     block-size: calc(100% - 3px);
     border-color: #ffe4a4;
     background:
@@ -400,37 +400,105 @@
     box-shadow: 0 2px #e6ac3e, 0 4px #9c5d13;
   }
 
+  .round-outcome:has(.round-outcome-multiple)::before {
+    inset-block-start: 4%;
+    font-size: clamp(70px, calc(var(--phone-height) * .39), 145px);
+  }
+
+  .round-outcome-multiple {
+    --split-row-size: clamp(18px, calc(var(--side-table-height) * .1), 34px);
+    --split-line: linear-gradient(90deg, #16c3cb9c, #3c80918c 64%, transparent);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+
   .round-outcome-multiple .round-outcome-heading {
-    margin-block-end: 4px;
-    padding-block-end: 4px;
+    margin: 0;
+    padding-block: 2px clamp(3px, calc(var(--phone-height) * .017), 6px);
+    font-size: clamp(12px, 9cqi, 19px);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .round-outcome-multiple .round-outcome-heading > span {
+    font-size: 1.18em;
+  }
+
+  .round-split-pot {
+    --award-coin-size: clamp(14px, 12cqi, 24px);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-block-size: var(--split-row-size);
+    margin: 0;
+    padding: 2px;
+    background: var(--split-line) left bottom / 100% 1px no-repeat;
+    color: #fff4dd;
+    font-size: clamp(12px, 9.4cqi, 19px);
+    font-weight: 900;
+    line-height: 1.05;
+  }
+
+  .round-outcome-multiple .round-awards {
+    align-content: start;
+    gap: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
   }
 
   .round-outcome-multiple .round-award {
-    grid-template: 'winner amount' auto 'hand hand' auto / minmax(0, 1fr) max-content;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 2px 5px;
-    padding: 3px 5px;
-    border: 1px solid #aa874761;
-    border-radius: 6px;
-    background: #0a2934e6;
+    gap: 6px;
+    min-block-size: var(--split-row-size);
+    padding: 1px 2px 2px;
+    background: var(--split-line) left bottom / 100% 1px no-repeat;
+  }
+
+  .round-award-avatar {
+    position: relative;
+    inset: auto;
+    inline-size: calc(var(--split-row-size) - 3px);
+    block-size: calc(var(--split-row-size) - 3px);
+    border: 1px solid #46cbd6;
+    box-shadow: none;
+    translate: none;
   }
 
   .round-outcome-multiple .round-award-winner {
-    grid-area: winner;
-    font-size: clamp(12px, 8.4cqi, 17px);
-  }
-
-  .round-outcome-multiple .round-award-hand {
-    grid-area: hand;
-    font-size: clamp(10px, 7cqi, 13px);
+    font-size: clamp(11px, 8.2cqi, 17px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .round-outcome-multiple .round-award-amount {
-    --award-coin-size: clamp(13px, 10cqi, 19px);
-    grid-area: amount;
+    margin: 0;
+    font-size: clamp(13px, 10cqi, 22px);
+  }
+
+  .round-board-hand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
     margin: 0;
-    font-size: clamp(14px, 10cqi, 20px);
+    padding-block-start: 3px;
+    color: #c9ece7;
+    font-size: clamp(9px, 6.9cqi, 13px);
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .round-board-hand > span:first-child {
+    color: var(--zone-cyan);
+    font-size: 1.4em;
+    line-height: 1;
+  }
+
+  .round-board-hand strong {
+    color: #fff4dd;
+    text-transform: lowercase;
   }
 
   .table-footer .round-outcome > .action-replacement {
