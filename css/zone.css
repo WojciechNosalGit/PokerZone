@@ -1469,7 +1469,7 @@ dialog.zone-surface::after {
   min-height: 48px;
 }
 
-#start-game:enabled {
+.zone-start-game:enabled {
   --button-edge: linear-gradient(135deg, #6deaf0, #54dce9 32%, #2eabc2 75%, #85eaf3);
   --button-corner: #87f6fe88;
   --button-glow: #2ccad864;

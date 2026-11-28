@@ -69,6 +69,9 @@
 
     #startup-screen[data-ready] .startup-progress-fill { width: 100%; animation: none; }
     #startup-screen[data-error] .startup-progress { display: none; }
+    #startup-screen[data-entry] :is(.startup-progress, #startup-status),
+    #startup-enter[hidden] { display: none; }
+    #startup-enter { width: min(100%, 260px); }
     #startup-retry {
       padding: 7px 13px;
       border: 1px solid #b8833c;
@@ -135,7 +138,31 @@
         if (!appReady) showStartupError();
       }, { once: true });
 
-      return async () => {
+      function waitForEntry(screen, phone) {
+        const button = document.querySelector('#startup-enter');
+        screen.dataset.entry = '';
+        screen.setAttribute('aria-labelledby', button.id);
+        button.hidden = false;
+        button.focus({ preventScroll: true });
+
+        return new Promise(resolve => {
+          phone.addEventListener('change', resolve, { once: true });
+          button.addEventListener('click', async () => {
+            phone.removeEventListener('change', resolve);
+            button.disabled = true;
+            try {
+              if (phone.matches && document.fullscreenEnabled && !document.fullscreenElement) {
+                await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+              }
+            } catch {
+              // Open the game menu even if the browser declines fullscreen.
+            }
+            resolve();
+          }, { once: true });
+        });
+      }
+
+      return async phone => {
         appReady = true;
         const [stylesReady] = await Promise.all([loaded, minimumVisible]);
         if (stylesReady.includes(false)) {
@@ -146,6 +173,7 @@
         screen.dataset.ready = '';
         for (const link of styles) link.media = 'all';
         await new Promise(resolve => setTimeout(resolve, 120));
+        if (phone.matches) await waitForEntry(screen, phone);
         screen.remove();
         document.documentElement.removeAttribute('data-game-loading');
         return true;
@@ -178,6 +206,7 @@
       <img src="assets/images/pokerzone-logo.webp" alt="PokerZone" width="768" height="118" fetchpriority="high">
       <div class="startup-progress" aria-hidden="true"><div class="startup-progress-fill"></div></div>
       <p id="startup-status" role="status">Wczytywanie gry…</p>
+      <button class="zone-art-button zone-start-game" id="startup-enter" type="button" hidden><span class="zone-play-icon" aria-hidden="true"></span>Rozpocznij grę</button>
       <button id="startup-retry" type="button" hidden>Spróbuj ponownie</button>
       <noscript>PokerZone wymaga włączonego JavaScriptu.</noscript>
     </div>

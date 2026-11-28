@@ -28,7 +28,7 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   const selectedStake = setup.querySelector('#setup-stakes');
   const stakeList = setup.querySelector('#setup-stake-options');
   const stakeNotice = setup.querySelector('#setup-stake-notice');
-  const phone = matchMedia('(pointer: coarse) and (max-width: 560px), (pointer: coarse) and (max-height: 560px)');
+  const { phone } = pokerLayout;
   const balanceDisplay = setup.querySelector('#setup-bankroll [data-bankroll-amount]');
   const buyInSlider = setup.querySelector('#setup-buy-in');
   const buyInDisplay = setup.querySelector('#setup-buy-in-amount');

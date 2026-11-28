@@ -225,7 +225,7 @@
     (trigger ?? menuButton).focus({ preventScroll: true });
   });
   updateBankroll();
-  void finishPokerStartup().then(ready => {
+  void finishPokerStartup(pokerLayout.phone).then(ready => {
     if (!ready) return;
     openSetup();
     online.open(profile.current(), true);

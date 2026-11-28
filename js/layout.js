@@ -1,6 +1,7 @@
 'use strict';
 
 const pokerLayout = (() => {
+  const phone = matchMedia('(pointer: coarse) and (max-width: 560px), (pointer: coarse) and (max-height: 560px)');
   const sideways = matchMedia('(pointer: coarse) and (max-width: 560px) and (orientation: portrait)');
 
   function viewport() {
@@ -62,5 +63,5 @@ const pokerLayout = (() => {
     });
   }
 
-  return { viewport, bounds, screenPoint, bindRangeDragging };
+  return { phone, viewport, bounds, screenPoint, bindRangeDragging };
 })();
