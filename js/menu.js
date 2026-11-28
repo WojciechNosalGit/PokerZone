@@ -201,6 +201,7 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
     if (confirmation.open) return false;
     confirmation.querySelector('#confirm-title').textContent = title;
     confirmMessage.textContent = message;
+    confirmMessage.hidden = !message;
     if (footnote) confirmForm.after(confirmMessage);
     else confirmForm.before(confirmMessage);
     confirmProceed.textContent = action;
@@ -214,6 +215,13 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
     });
     confirmation.showModal();
     return pendingConfirmation;
+  }
+
+  function confirmLeaveTable(footnote = '') {
+    return confirmAction('Czy na pewno chcesz opuścić stół?', footnote, 'Tak', {
+      cancelLabel: 'Nie',
+      footnote: Boolean(footnote)
+    });
   }
 
   function showStatus(message) {
@@ -330,12 +338,7 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   document.querySelector('#leaveTable').addEventListener('click', async () => {
     if (confirmation.open || setup.open) return;
     game.pause();
-    const accepted = await confirmAction(
-      'Czy na pewno chcesz opuścić stół?',
-      'Twoje żetony spoza puli wrócą do bankrolla.',
-      'Tak',
-      { cancelLabel: 'Nie', footnote: true }
-    );
+    const accepted = await confirmLeaveTable('Twoje żetony spoza puli wrócą do bankrolla.');
     if (accepted) game.leaveTable();
     else game.resume();
   });
@@ -380,5 +383,5 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   });
   soundButton.addEventListener('click', () => updateSound(effects.toggleSound()));
   updateSound(effects.soundEnabled());
-  return openSetup;
+  return { openSetup, confirmLeaveTable };
 }

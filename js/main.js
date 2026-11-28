@@ -178,7 +178,7 @@
     game.pause();
     profile.open(game.getState()?.players[0]);
   }
-  const openSetup = bindPokerMenu(menuButton, setup, game, effects, openProfile);
+  const { openSetup, confirmLeaveTable } = bindPokerMenu(menuButton, setup, game, effects, openProfile);
 
   function restoreSetup() {
     const state = game.getState();
@@ -188,7 +188,10 @@
 
   setup.querySelector('#open-online').addEventListener('click', () => online.open(profile.current()));
   backOnlineSeats.addEventListener('click', () => online.backFromSeats());
-  endOnlineButton.addEventListener('click', () => online.stop());
+  endOnlineButton.addEventListener('click', async () => {
+    if (!onlineActive) return;
+    if (await confirmLeaveTable() && onlineActive) online.stop();
+  });
   inviteOnlineButton.addEventListener('click', () => online.openInvitation());
   const tutorialButton = setup.querySelector('#setup-tutorial');
   tutorialButton.addEventListener('click', () => {
