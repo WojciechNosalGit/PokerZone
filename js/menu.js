@@ -13,7 +13,10 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   const historyPanel = document.querySelector('#hand-history');
   const sessionDialog = document.querySelector('#session-dialog');
   const confirmation = document.querySelector('#confirm-dialog');
+  const confirmMessage = confirmation.querySelector('#confirm-message');
   const confirmProceed = confirmation.querySelector('#confirm-action');
+  const confirmForm = confirmProceed.form;
+  const confirmCancel = confirmForm.querySelector('[value="cancel"]');
   const sessions = createPokerSessions(sessionDialog, game, confirmAction);
   let pendingConfirmation;
   let sessionTrigger;
@@ -185,12 +188,15 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
     target?.focus({ preventScroll: true });
   });
 
-  async function confirmAction(title, message, action) {
+  async function confirmAction(title, message, action, { cancelLabel = 'Anuluj', footnote = false } = {}) {
     if (pendingConfirmation && (confirmation.open || await pendingConfirmation)) return false;
     if (confirmation.open) return false;
     confirmation.querySelector('#confirm-title').textContent = title;
-    confirmation.querySelector('#confirm-message').textContent = message;
+    confirmMessage.textContent = message;
+    if (footnote) confirmForm.after(confirmMessage);
+    else confirmForm.before(confirmMessage);
     confirmProceed.textContent = action;
+    confirmCancel.textContent = cancelLabel;
     confirmation.returnValue = '';
     pendingConfirmation = new Promise(resolve => {
       confirmation.addEventListener('close', () => {
@@ -310,6 +316,18 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   setup.querySelector('#setup-profile').addEventListener('click', () => openProfile('setup'));
   bindPokerHandGuide(document.querySelector('#hand-guide'), setup.querySelector('#open-hand-guide'));
   menuButton.addEventListener('click', () => openSetup(game.getState()?.phase === 'left' ? 'change' : 'new'));
+  document.querySelector('#leaveTable').addEventListener('click', async () => {
+    if (confirmation.open || setup.open) return;
+    game.pause();
+    const accepted = await confirmAction(
+      'Czy na pewno chcesz opuścić stół?',
+      'Twoje żetony spoza puli wrócą do bankrolla.',
+      'Tak',
+      { cancelLabel: 'Nie', footnote: true }
+    );
+    if (accepted) game.leaveTable();
+    else game.resume();
+  });
   changeTableButton.addEventListener('click', () => openSetup(changingTable ? 'new' : 'change'));
   form.addEventListener('submit', async event => {
     event.preventDefault();

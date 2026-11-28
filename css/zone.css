@@ -1364,6 +1364,12 @@ dialog.zone-surface::after {
   overflow-wrap: anywhere;
 }
 
+#confirm-dialog .setup-controls + #confirm-message {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: .9em;
+}
+
 :is(#session-form, #confirm-dialog) .zone-art-button:not(.zone-cancel-button) {
   flex: 1;
 }

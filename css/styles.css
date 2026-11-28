@@ -427,7 +427,7 @@ button:disabled {
   to { stroke-dashoffset: -100; }
 }
 
-:root:has(#game-setup[open], #session-dialog[open]) .next-hand-progress {
+:root:has(#game-setup[open], #session-dialog[open], #confirm-dialog[open]) .next-hand-progress {
   animation-play-state: paused;
 }
 

@@ -217,7 +217,6 @@
   }
 
   endTutorialButton.addEventListener('click', finishTutorial);
-  leaveTableAction.querySelector('#leaveTable').addEventListener('click', game.leaveTable);
   profileDialog.addEventListener('close', () => {
     if (profileDialog.open) return;
     if (!onlineActive && !setup.open) game.resume();
