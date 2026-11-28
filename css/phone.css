@@ -907,7 +907,8 @@
 
   .felt .pot-display {
     --chip-width: clamp(8px, calc(var(--phone-height) * .025), 12px);
-    grid-template-columns: calc(3 * var(--chip-width) + 6px) max-content max-content;
+    --pot-chip-gap: 5px;
+    grid-template-columns: calc(3 * var(--chip-width) + 2 * var(--pot-chip-gap)) max-content max-content;
     gap: 5px;
     block-size: clamp(19px, calc(var(--phone-height) * .061), 30px);
     padding: 1px 8px;
@@ -920,6 +921,20 @@
   .felt .pot-chips {
     block-size: 1em;
     align-items: flex-end;
+  }
+
+  .felt .pot-chips > .chip-pile {
+    position: relative;
+    isolation: isolate;
+    flex-wrap: nowrap;
+    gap: var(--pot-chip-gap);
+  }
+
+  .felt .pot-chips .chip-stack:nth-child(4) {
+    position: absolute;
+    z-index: -1;
+    inset-inline-start: calc((var(--chip-width) + var(--pot-chip-gap)) / 2);
+    inset-block-end: calc(var(--chip-width) * .45);
   }
 
   .felt .street {
