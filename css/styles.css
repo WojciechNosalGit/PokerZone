@@ -663,10 +663,11 @@ button:disabled {
 }
 
 .action-grid {
+  --action-gap: 9px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: 46px;
-  gap: 9px;
+  gap: var(--action-gap);
 }
 
 .action-grid button {
@@ -711,9 +712,9 @@ button:disabled {
 .action-grid .action-replacement {
   grid-column: 1 / -1;
   justify-self: center;
-  inline-size: min(100%, 190px);
+  inline-size: calc((200% - var(--action-gap)) / 3);
   padding: 5px 6px;
-  font-size: 13px;
+  font-size: clamp(13px, 2.4vw, 16px);
   line-height: 1.15;
 }
 
@@ -1140,7 +1141,7 @@ button:disabled {
   }
 
   .action-grid {
-    gap: 6px;
+    --action-gap: 6px;
   }
 
   .action-grid button {
