@@ -23,6 +23,9 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   let changingTable = false;
   const form = setup.querySelector('#setup-form');
   const setupContent = setup.querySelector('.dialog-content');
+  const setupOverview = form.querySelector('.setup-overview');
+  const setupActions = setupContent.querySelector('.setup-actions');
+  const setupPortrait = setup.querySelector('.avatar-portrait-frame');
   const setupTitle = setup.querySelector('#setup-title');
   const setupStatus = setup.querySelector('[data-menu-status]');
   const closeSetupButton = setup.querySelector('#close-setup');
@@ -167,17 +170,21 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   }
   applyCardBack(savedBack);
 
-  function placeBackChoices() {
+  function placeSetupControls() {
     if (phone.matches) {
+      setupOverview.prepend(setupPortrait);
+      setupOverview.append(setupActions);
       backDialog.querySelector('.dialog-content').append(backChoices);
     } else {
+      setupContent.before(setupPortrait);
+      form.after(setupActions);
       backTrigger.before(backChoices);
       if (backDialog.open) backDialog.close();
     }
   }
 
-  placeBackChoices();
-  phone.addEventListener('change', placeBackChoices);
+  placeSetupControls();
+  phone.addEventListener('change', placeSetupControls);
   backTrigger.addEventListener('click', () => {
     backDialog.showModal();
     backOptions.querySelector('input:checked')?.focus({ preventScroll: true });

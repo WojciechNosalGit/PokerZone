@@ -237,6 +237,9 @@
   </main>
   <dialog class="setup-dialog zone-dialog zone-surface" id="game-setup" aria-labelledby="setup-title" closedby="none">
     <span class="dialog-motifs" aria-hidden="true"></span>
+    <div class="avatar-portrait-frame" aria-hidden="true">
+      <span class="seat-avatar avatar-portrait" id="setup-portrait"></span>
+    </div>
     <div class="dialog-content">
       <header class="zone-dialog-heading setup-heading">
         <h2 class="zone-visually-hidden" id="setup-title">Nowa gra</h2>
@@ -248,9 +251,6 @@
       </header>
       <form id="setup-form">
         <div class="setup-overview">
-          <div class="avatar-portrait-frame" aria-hidden="true">
-            <span class="seat-avatar avatar-portrait" id="setup-portrait"></span>
-          </div>
           <div class="setup-account">
             <div>
               <label class="setup-account-label" for="setup-bankroll">Twój bankroll</label>
@@ -270,13 +270,6 @@
               <button class="stake-choice help-choice" id="open-hand-guide" type="button" aria-haspopup="dialog" aria-controls="hand-guide">Układy kart</button>
             </div>
           </fieldset>
-          <div class="setup-actions">
-            <button type="button" class="zone-art-button zone-gold-button" id="open-online" aria-haspopup="dialog" aria-controls="online-dialog">Graj online</button>
-            <button type="button" class="zone-art-button" id="save-session" aria-haspopup="dialog" hidden disabled>Zapisz sesję</button>
-            <button type="button" class="zone-art-button" id="setup-resume" aria-haspopup="dialog" disabled>Wznów sesję</button>
-            <button type="button" class="zone-art-button" id="change-table" hidden disabled>Zmień stół</button>
-            <a class="zone-art-button" id="open-history" href="#hand-history">Historia</a>
-          </div>
         </div>
         <div class="setup-table-options">
           <fieldset class="setup-stakes">
@@ -317,6 +310,13 @@
           </div>
         </div>
       </form>
+      <div class="setup-actions">
+        <button type="button" class="zone-art-button zone-gold-button" id="open-online" aria-haspopup="dialog" aria-controls="online-dialog">Graj online</button>
+        <button type="button" class="zone-art-button" id="save-session" aria-haspopup="dialog" hidden disabled>Zapisz sesję</button>
+        <button type="button" class="zone-art-button" id="setup-resume" aria-haspopup="dialog" disabled>Wznów sesję</button>
+        <button type="button" class="zone-art-button" id="change-table" hidden disabled>Zmień stół</button>
+        <a class="zone-art-button" id="open-history" href="#hand-history">Historia</a>
+      </div>
       <p class="menu-status" data-menu-status role="status" hidden></p>
     </div>
   </dialog>

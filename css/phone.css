@@ -1222,6 +1222,31 @@
     font-size: clamp(10px, calc(var(--phone-height) * .04), 17px);
   }
 
+  #game-setup > .dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--setup-gap);
+  }
+
+  #game-setup.zone-surface::before {
+    background: linear-gradient(120deg, #18dce7, #079db5 45%, #5d627e 72%, #de53d7);
+  }
+
+  #game-setup.zone-surface::after {
+    background:
+      radial-gradient(ellipse at right bottom, #19213980, transparent 44%),
+      linear-gradient(150deg, #05252d, #041920 54%, #03161d);
+  }
+
+  #game-setup > .dialog-motifs::before {
+    font-size: clamp(140px, 26cqi, 270px);
+    -webkit-text-stroke-color: #39677a38;
+  }
+
+  #game-setup > .dialog-motifs::after {
+    content: none;
+  }
+
   #game-setup:has(#save-session:not([hidden])) {
     --setup-control: clamp(20px, calc(var(--phone-height) * .08), 38px);
     --setup-footer-gap: clamp(4px, calc(var(--phone-height) * .049 - 6.8px), 12px);
@@ -1234,13 +1259,28 @@
   }
 
   .setup-heading {
+    flex-shrink: 0;
     gap: calc(2 * var(--setup-column-gap) + 3px);
     margin: 0;
+    padding: 0;
+    border: 0;
   }
 
   .setup-heading .setup-brand {
+    flex: none;
     width: min(30%, calc(var(--phone-height) * .7));
+    max-inline-size: none;
     margin-inline-start: clamp(5px, calc(var(--phone-width) * .016), 12px);
+  }
+
+  .setup-heading :is(.sound-toggle, .zone-close) {
+    width: var(--setup-control);
+    height: var(--setup-control);
+  }
+
+  .setup-heading .zone-close {
+    border-color: #97703c;
+    background: #091d24;
   }
 
   .setup-heading .sound-icon {
@@ -1248,32 +1288,75 @@
   }
 
   #setup-form {
+    flex: 1;
     grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+    gap: 0 var(--setup-column-gap);
+  }
+
+  .setup-overview,
+  .setup-table-options {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    gap: var(--setup-gap);
   }
 
   .setup-overview {
+    position: relative;
+    isolation: isolate;
     gap: clamp(4px, calc(var(--phone-height) * .023), 10px);
     padding-block-start: calc(1.15 * var(--setup-control));
   }
 
   .setup-overview .avatar-portrait-frame {
+    z-index: -1;
+    inset: calc(-1 * var(--setup-control)) 0 auto auto;
     width: min(35%, calc(var(--phone-height) * .355));
+    border: 2px solid #2cc1d0;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #0dc4da24;
+  }
+
+  #setup-portrait {
+    inset: 0;
   }
 
   .setup-table-options {
+    border-inline-start: 1px solid #146578;
     padding-inline-start: calc(var(--setup-column-gap) + 4px);
   }
 
   #game-setup .setup-slider-row {
     grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+    gap: clamp(7px, 1.5vw, 14px);
   }
 
-  #game-setup .setup-account {
+  #game-setup .raise-stepper {
+    --raise-step-size: var(--setup-control);
+  }
+
+  #game-setup .raise-stepper input {
+    height: var(--setup-control);
+  }
+
+  .setup-account,
+  .setup-help-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .setup-account {
     width: 72%;
+    margin-block-end: 0;
   }
 
   #game-setup .setup-account-label {
     margin-block-end: 3px;
+    font-size: inherit;
+    line-height: 1.15;
+  }
+
+  #game-setup :is(.stake-choice, .setup-profile, .setup-bankroll, .raise-step, .setup-actions .zone-art-button) {
+    min-block-size: var(--setup-control);
     font-size: inherit;
   }
 
@@ -1285,9 +1368,44 @@
     padding-block: 2px;
   }
 
+  #game-setup .help-choice {
+    min-block-size: calc(var(--setup-control) + 3px);
+    border-color: #298d9c;
+    background: #0b3039;
+  }
+
+  #game-setup .help-choice:hover {
+    border-color: #64e8eb;
+  }
+
   #game-setup .setup-actions {
     gap: var(--setup-footer-gap) var(--setup-column-gap);
+    margin-block-start: auto;
     padding-block-start: var(--setup-footer-gap);
+    border-block-start-color: #146578;
+  }
+
+  #game-setup #open-history {
+    grid-column: 1 / -1;
+    font-size: 1.2em;
+  }
+
+  #game-setup :is(#open-history, #start-game) {
+    min-block-size: var(--setup-primary-size);
+  }
+
+  #game-setup #start-game {
+    font-size: 1.45em;
+  }
+
+  #game-setup :is(.setup-actions .zone-art-button:not(.zone-gold-button), .setup-back-trigger) {
+    --button-edge: linear-gradient(135deg, #32d8e3, #147e91 60%, #48d7e4);
+    --button-fill: linear-gradient(165deg, #0c3640, #082630 67%, #0a3540);
+  }
+
+  #game-setup #start-game:enabled {
+    --button-edge: linear-gradient(135deg, #6deaf0, #54dce9 32%, #2eabc2 75%, #85eaf3);
+    --button-fill: linear-gradient(155deg, #09505e, #032d38 74%, #0c4a55);
   }
 
   #game-setup #open-history,
@@ -1321,6 +1439,7 @@
 
   #game-setup fieldset legend {
     margin-block-end: 3px;
+    line-height: 1.15;
   }
 
   #game-setup .setup-help legend {
