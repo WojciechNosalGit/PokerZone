@@ -383,11 +383,6 @@ dialog.zone-surface::after {
     rotate: 17deg;
     -webkit-text-stroke: 1px #b998ed54;
   }
-
-  #game-setup > .dialog-motifs::after {
-    inset-inline-start: -0.09em;
-    font-size: clamp(205px, 70cqi, 350px);
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -457,13 +452,42 @@ dialog.zone-surface::after {
 }
 
 #game-setup {
-  width: min(480px, calc(100% - 28px));
-  padding: clamp(14px, 4vw, 23px);
+  --setup-control: 36px;
+  --setup-gap: 10px;
+  --setup-column-gap: clamp(12px, 2vw, 18px);
+  --setup-primary-size: 50px;
+  width: min(960px, calc(100% - 28px));
+  padding: clamp(13px, 2vw, 19px);
+  font-size: 16px;
+}
+
+#game-setup[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--setup-gap);
+}
+
+#game-setup.zone-surface::before {
+  background: linear-gradient(120deg, #18dce7, #079db5 45%, #5d627e 72%, #de53d7);
+}
+
+#game-setup.zone-surface::after {
+  background:
+    radial-gradient(ellipse at right bottom, #19213980, transparent 44%),
+    linear-gradient(150deg, #05252d, #041920 54%, #03161d);
 }
 
 #game-setup > .dialog-motifs {
-  --dialog-secondary-suit: "♣";
   background: none;
+}
+
+#game-setup > .dialog-motifs::before {
+  font-size: clamp(140px, 26cqi, 270px);
+  -webkit-text-stroke-color: #39677a38;
+}
+
+#game-setup > .dialog-motifs::after {
+  content: none;
 }
 
 .avatar-portrait-frame {
@@ -509,34 +533,138 @@ dialog.zone-surface::after {
   opacity: 0.22;
 }
 
-#game-setup > :where(.setup-heading, #setup-form, .setup-actions, .menu-status) {
+#game-setup > :where(.setup-heading, #setup-form, .menu-status) {
   position: relative;
   z-index: 1;
 }
 
 .setup-heading {
   gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .setup-heading .setup-brand {
-  flex: 1 1 0;
-  min-inline-size: 0;
-  max-inline-size: 220px;
+  flex: none;
+  width: min(31%, 280px);
   margin-inline-end: auto;
+}
+
+.setup-heading :is(.sound-toggle, .zone-close) {
+  width: var(--setup-control);
+  height: var(--setup-control);
 }
 
 .setup-heading .zone-close {
   margin-inline-start: 0;
+  border-color: #97703c;
+  background: #091d24;
 }
 
-#game-setup .setup-fields {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+#setup-form {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1fr);
+  column-gap: var(--setup-column-gap);
 }
 
-.setup-account {
+.setup-overview,
+.setup-table-options {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: var(--setup-gap);
+}
+
+.setup-overview {
+  position: relative;
+  isolation: isolate;
+  padding-block-start: calc(1.25 * var(--setup-control));
+}
+
+.setup-overview .avatar-portrait-frame {
+  z-index: -1;
+  inset: calc(-1 * var(--setup-control)) 0 auto auto;
+  width: min(36%, 146px);
+  border: 2px solid #2cc1d0;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #0dc4da24;
+}
+
+#setup-portrait {
+  inset: 0;
+}
+
+.setup-table-options {
+  border-inline-start: 1px solid #146578;
+  padding-inline-start: var(--setup-column-gap);
+}
+
+#game-setup .setup-account {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: end;
-  margin-block-end: 12px;
+  width: 73%;
+}
+
+#game-setup .setup-help-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#game-setup .setup-slider-row {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(7px, 1.5vw, 14px);
+}
+
+#game-setup .raise-stepper {
+  --raise-step-size: var(--setup-control);
+}
+
+#game-setup .raise-stepper input {
+  height: var(--setup-control);
+}
+
+#game-setup :is(.stake-choice, .setup-profile, .setup-bankroll, .raise-step) {
+  min-block-size: var(--setup-control);
+  font-size: inherit;
+}
+
+#game-setup .help-choice {
+  min-block-size: calc(var(--setup-control) + 3px);
+  border-color: #298d9c;
+  background: #0b3039;
+}
+
+#game-setup .help-choice:hover {
+  border-color: #64e8eb;
+}
+
+#game-setup fieldset legend {
+  margin-block-end: 5px;
+  line-height: 1.15;
+}
+
+.setup-stake-notice {
+  margin: 0;
+}
+
+@media (pointer: fine) and (max-width: 658px) {
+  #game-setup {
+    --setup-control: 32px;
+    --setup-gap: 7px;
+    --setup-primary-size: 42px;
+    font-size: 14px;
+  }
+
+  #setup-form {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--setup-column-gap);
+  }
+
+  .setup-table-options {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
 }
 
 .setup-account-label {
@@ -544,6 +672,7 @@ dialog.zone-surface::after {
   margin-block-end: 5px;
   font-size: clamp(11px, 3.6vw, 15px);
   font-weight: 650;
+  line-height: 1.15;
 }
 
 .setup-bankroll,
@@ -1157,15 +1286,14 @@ dialog.zone-surface::after {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
-  margin-top: 13px;
-  padding-top: 10px;
-  border-top: 1px solid var(--zone-line);
+  margin-block-start: auto;
+  padding-block-start: var(--setup-gap);
+  border-block-start: 1px solid #146578;
 }
 
 .setup-actions .zone-art-button {
-  min-height: 38px;
+  min-height: var(--setup-control);
   padding: 4px;
-  font-size: 12px;
   text-align: center;
   text-decoration: none;
 }
@@ -1176,6 +1304,48 @@ dialog.zone-surface::after {
 
 .setup-actions a.zone-art-button:hover {
   filter: brightness(1.17);
+}
+
+#open-history {
+  grid-column: 1 / -1;
+  font-size: 1.2em;
+}
+
+#game-setup :is(#open-history, #start-game) {
+  min-block-size: var(--setup-primary-size);
+}
+
+#game-setup :is(.setup-actions .zone-art-button:not(.zone-gold-button), .setup-back-trigger) {
+  --button-edge: linear-gradient(135deg, #32d8e3, #147e91 60%, #48d7e4);
+  --button-fill: linear-gradient(165deg, #0c3640, #082630 67%, #0a3540);
+}
+
+#game-setup #start-game {
+  font-size: 1.45em;
+}
+
+#game-setup .setup-controls {
+  margin: 0;
+}
+
+#game-setup .setup-backs {
+  margin-block-start: auto;
+}
+
+.setup-table-options .setup-back-options {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.setup-table-options .setup-back-option {
+  min-block-size: 54px;
+  padding-inline: 3px;
+  font-size: 10px;
+  line-height: 1.15;
+}
+
+.setup-table-options .setup-back-preview {
+  width: 20px;
+  height: 27px;
 }
 
 .zone-dialog .setup-controls {
@@ -1300,10 +1470,10 @@ dialog.zone-surface::after {
 }
 
 #start-game:enabled {
-  --button-edge: linear-gradient(135deg, #b2f9ff, #54dce9 32%, #2eabc2 75%, #85eaf3);
+  --button-edge: linear-gradient(135deg, #6deaf0, #54dce9 32%, #2eabc2 75%, #85eaf3);
   --button-corner: #87f6fe88;
   --button-glow: #2ccad864;
-  --button-fill: linear-gradient(155deg, #1a4556, #0b2b39 74%, #164455);
+  --button-fill: linear-gradient(155deg, #09505e, #032d38 74%, #0c4a55);
   box-shadow: 0 0 14px #41d9ed30;
 }
 

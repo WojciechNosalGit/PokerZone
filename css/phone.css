@@ -1164,80 +1164,34 @@
     max-block-size: calc(var(--phone-height) - var(--phone-safe-top) - var(--phone-safe-bottom) - 12px);
   }
 
-  #game-setup, #player-profile {
+  #player-profile {
     width: calc(var(--phone-width) - 14px);
     height: calc(var(--phone-height) - 14px);
   }
 
   #game-setup {
-    --setup-control: clamp(22px, calc(var(--phone-height) * .08), 44px);
-    --setup-gap: clamp(4px, calc(var(--phone-height) * .015), 8px);
-    --setup-portrait-size: clamp(68px, calc(var(--phone-height) * .37), 172px);
-    padding: clamp(8px, calc(var(--phone-height) * .035), 18px) clamp(13px, calc(var(--phone-width) * .024), 25px);
-    font-size: clamp(11px, calc(var(--phone-height) * .034), 15px);
+    --setup-control: clamp(20px, calc(var(--phone-height) * .093), 40px);
+    --setup-gap: clamp(3px, calc(var(--phone-height) * .015), 8px);
+    --setup-column-gap: clamp(8px, calc(var(--phone-width) * .012), 16px);
+    --setup-primary-size: clamp(29px, calc(var(--phone-height) * .127), 54px);
+    width: min(960px, calc(var(--phone-width) - 10px));
+    height: min(420px, calc(var(--phone-height) - 10px));
+    padding: clamp(6px, calc(var(--phone-height) * .025), 11px) clamp(10px, calc(var(--phone-width) * .016), 18px);
+    font-size: clamp(10px, calc(var(--phone-height) * .04), 17px);
     scrollbar-width: thin;
     scrollbar-color: #347385 transparent;
   }
 
-  #game-setup[open] {
-    display: grid;
-    grid-template-areas: 'brand stakes' 'account buy-in' 'help players' 'links backs' 'links start';
-    grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
-    grid-template-rows: repeat(3, auto) minmax(min-content, 1fr) auto;
-    gap: var(--setup-gap) clamp(20px, calc(var(--phone-width) * .044), 46px);
-  }
-
-  #game-setup > .dialog-motifs {
-    background: linear-gradient(#1d7086, #104350, #1d7086) 48% center / 1px calc(100% - 20px) no-repeat;
-  }
-
-  #game-setup :is(#setup-form, .setup-fields) {
-    display: contents;
-  }
-
-  #game-setup > .setup-heading {
-    position: static;
-    grid-area: brand;
-    margin: 0;
-    padding-block: 0 var(--setup-gap);
-  }
-
   .setup-heading .setup-brand {
-    flex: none;
-    width: 66%;
-    max-width: none;
+    width: min(30%, calc(var(--phone-height) * .7));
   }
 
-  #game-setup :is(#setup-sound, #close-setup) {
-    position: absolute;
-    inset-block-start: clamp(5px, calc(var(--phone-height) * .016), 10px);
-    inset-inline-end: clamp(10px, calc(var(--phone-width) * .018), 21px);
-    width: var(--setup-control);
-    height: var(--setup-control);
+  .setup-heading .sound-icon {
+    scale: .85;
   }
 
-  #game-setup #setup-sound:has(+ #close-setup:not([hidden])) {
-    inset-inline-end: calc(clamp(10px, calc(var(--phone-width) * .018), 21px) + var(--setup-control) + 7px);
-  }
-
-  #game-setup .avatar-portrait-frame {
-    inset: var(--setup-gap) auto auto calc(48% - var(--setup-portrait-size) - 7px);
-    width: var(--setup-portrait-size);
-    border: 2px solid #308994;
-    border-radius: 50%;
-    box-shadow: 0 0 15px #0dc4da24;
-  }
-
-  #setup-portrait {
-    inset: 0;
-  }
-
-  #game-setup .setup-account {
-    position: relative;
-    grid-area: account;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 70%;
-    margin: 0;
+  .setup-overview .avatar-portrait-frame {
+    width: min(36%, calc(var(--phone-height) * .37));
   }
 
   #game-setup .setup-account-label {
@@ -1245,10 +1199,13 @@
     font-size: inherit;
   }
 
-  #game-setup .setup-help { grid-area: help; }
-  #game-setup .setup-stakes { grid-area: stakes; }
-  #game-setup .setup-buy-in { grid-area: buy-in; }
-  #game-setup .setup-player-control { grid-area: players; }
+  #game-setup .setup-profile {
+    padding-block: 3px;
+  }
+
+  #game-setup .setup-actions {
+    gap: var(--setup-gap);
+  }
 
   #game-setup .setup-stake-notice:not(:empty) {
     margin: 4px 0 0;
@@ -1257,39 +1214,21 @@
     line-height: 1.25;
   }
 
-  #game-setup .setup-help-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  #game-setup :is(.setup-player-control, .setup-buy-in) .setup-slider-row {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  }
-
-  #game-setup :is(.setup-player-control, .setup-buy-in) .raise-stepper {
-    --raise-step-size: var(--setup-control);
-  }
-
-  #game-setup .raise-stepper input {
-    height: var(--setup-control);
-  }
-
   #game-setup .setup-backs {
     display: none;
   }
 
   #game-setup .setup-back-trigger {
-    grid-area: backs;
     display: inline-flex;
-    align-self: end;
+    align-self: start;
+    margin-block-start: auto;
     min-block-size: var(--setup-control);
-    padding: 4px 8px;
-    font-size: inherit;
+    padding: 4px clamp(8px, calc(var(--phone-width) * .028), 28px);
     -webkit-tap-highlight-color: transparent;
   }
 
   #game-setup fieldset legend {
     margin-block-end: 3px;
-    line-height: 1.15;
   }
 
   #card-back-dialog {
@@ -1336,35 +1275,6 @@
   #card-back-dialog .setup-back-preview {
     width: var(--back-preview-size);
     height: calc(var(--back-preview-size) * 1.36);
-  }
-
-  #game-setup .setup-controls {
-    grid-area: start;
-    margin: 0;
-  }
-
-  #game-setup .setup-actions {
-    grid-area: links;
-    align-content: start;
-    gap: var(--setup-gap);
-    margin: max(var(--setup-gap), calc(var(--phone-height) * .033)) 0 0;
-    padding-block-start: max(var(--setup-gap), calc(var(--phone-height) * .036));
-  }
-
-  #open-history {
-    grid-column: 1 / -1;
-  }
-
-  #game-setup > .menu-status { grid-column: 1 / -1; }
-
-  #game-setup :is(.stake-choice, .setup-profile, .setup-bankroll, .raise-step, .setup-actions .zone-art-button) {
-    min-block-size: var(--setup-control);
-    font-size: inherit;
-  }
-
-  #game-setup .setup-controls .zone-art-button {
-    min-block-size: calc(var(--setup-control) + 9px);
-    font-size: clamp(14px, calc(var(--phone-height) * .048), 22px);
   }
 
   #online-dialog:has(#online-form:not([hidden]) #online-create-fields:not([hidden])) {
