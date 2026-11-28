@@ -22,6 +22,7 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   let sessionTrigger;
   let changingTable = false;
   const form = setup.querySelector('#setup-form');
+  const setupContent = setup.querySelector('.dialog-content');
   const setupTitle = setup.querySelector('#setup-title');
   const setupStatus = setup.querySelector('[data-menu-status]');
   const closeSetupButton = setup.querySelector('#close-setup');
@@ -168,7 +169,7 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
 
   function placeBackChoices() {
     if (phone.matches) {
-      backDialog.append(backChoices);
+      backDialog.querySelector('.dialog-content').append(backChoices);
     } else {
       backTrigger.before(backChoices);
       if (backDialog.open) backDialog.close();
@@ -272,7 +273,10 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
     game.pause();
     if (!setup.open) {
       setup.returnValue = '';
+      closeSetupButton.autofocus = phone.matches && Boolean(canReturn);
+      startButton.autofocus = !closeSetupButton.autofocus;
       setup.showModal();
+      setupContent.scrollTop = 0;
     }
   }
 

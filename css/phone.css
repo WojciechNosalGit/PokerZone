@@ -1213,14 +1213,24 @@
     --setup-column-gap: clamp(5px, calc(var(--phone-width) * .01), 13px);
     --setup-footer-gap: clamp(5px, calc(var(--phone-height) * .054 - 5px), 14px);
     --setup-primary-size: clamp(29px, calc(var(--phone-height) * .127), 54px);
+    --dialog-padding: clamp(6px, calc(var(--phone-height) * .025), 11px)
+      clamp(9px, calc(var(--phone-width) * .0174), 17px)
+      clamp(4px, calc(var(--phone-height) * .017), 8px);
     width: min(960px, calc(var(--phone-width) - 6px));
     height: min(420px, calc(var(--phone-height) - 10px));
     max-inline-size: calc(var(--phone-width) - var(--phone-safe-left) - var(--phone-safe-right) - 6px);
-    padding-block: clamp(6px, calc(var(--phone-height) * .025), 11px) clamp(4px, calc(var(--phone-height) * .017), 8px);
-    padding-inline: clamp(9px, calc(var(--phone-width) * .0174), 17px);
     font-size: clamp(10px, calc(var(--phone-height) * .04), 17px);
-    scrollbar-width: thin;
-    scrollbar-color: #347385 transparent;
+  }
+
+  #game-setup:has(#save-session:not([hidden])) {
+    --setup-control: clamp(20px, calc(var(--phone-height) * .08), 38px);
+    --setup-footer-gap: clamp(4px, calc(var(--phone-height) * .049 - 6.8px), 12px);
+    height: calc(var(--phone-height) - 10px);
+  }
+
+  #game-setup:has(#save-session:not([hidden])) .setup-overview {
+    gap: var(--setup-gap);
+    padding-block-start: clamp(3px, calc((var(--phone-height) - 212px) * .34), calc(.8 * var(--setup-control)));
   }
 
   .setup-heading {
@@ -1319,8 +1329,8 @@
 
   #card-back-dialog {
     --back-preview-size: clamp(26px, calc(var(--phone-height) * .145), 49px);
+    --dialog-padding: clamp(9px, calc(var(--phone-height) * .034), 16px);
     width: min(460px, calc(var(--phone-width) - 14px));
-    padding: clamp(9px, calc(var(--phone-height) * .034), 16px);
   }
 
   #card-back-dialog .zone-dialog-heading {
@@ -1365,14 +1375,14 @@
 
   #online-dialog:has(#online-form:not([hidden]) #online-create-fields:not([hidden])) {
     --online-control: clamp(23px, calc(var(--phone-height) * .072), 36px);
+    --dialog-padding: clamp(8px, calc(var(--phone-height) * .044), 25px) clamp(15px, calc(var(--phone-width) * .039), 44px);
     width: calc(var(--phone-width) - 12px);
     height: calc(var(--phone-height) - 12px);
-    padding: clamp(8px, calc(var(--phone-height) * .044), 25px) clamp(15px, calc(var(--phone-width) * .039), 44px);
     font-size: clamp(12px, calc(var(--phone-height) * .042), 20px);
     line-height: 1.2;
   }
 
-  #online-dialog[open]:has(#online-form:not([hidden]) #online-create-fields:not([hidden])) {
+  #online-dialog:has(#online-form:not([hidden]) #online-create-fields:not([hidden])) > .dialog-content {
     display: flex;
     flex-direction: column;
   }

@@ -237,93 +237,97 @@
   </main>
   <dialog class="setup-dialog zone-dialog zone-surface" id="game-setup" aria-labelledby="setup-title" closedby="none">
     <span class="dialog-motifs" aria-hidden="true"></span>
-    <header class="zone-dialog-heading setup-heading">
-      <h2 class="zone-visually-hidden" id="setup-title">Nowa gra</h2>
-      <span class="zone-brand setup-brand" aria-hidden="true"></span>
-      <button class="reset sound-toggle" type="button" id="setup-sound" aria-label="Dźwięk" aria-pressed="true">
-        <span class="sound-icon" aria-hidden="true"><span class="sound-wave"></span></span>
-      </button>
-      <button class="reset zone-close" type="button" id="close-setup" aria-label="Wróć do gry" hidden></button>
-    </header>
-    <form id="setup-form">
-      <div class="setup-overview">
-        <div class="avatar-portrait-frame" aria-hidden="true">
-          <span class="seat-avatar avatar-portrait" id="setup-portrait"></span>
-        </div>
-        <div class="setup-account">
-          <div>
-            <label class="setup-account-label" for="setup-bankroll">Twój bankroll</label>
-            <output class="bankroll-display setup-bankroll" id="setup-bankroll" tabindex="0" data-tooltip="Kwota do wykorzystania w trakcie gry.">
-              <span class="bankroll-icon" aria-hidden="true"></span><span data-bankroll-amount>—</span>
-            </output>
+    <div class="dialog-content">
+      <header class="zone-dialog-heading setup-heading">
+        <h2 class="zone-visually-hidden" id="setup-title">Nowa gra</h2>
+        <span class="zone-brand setup-brand" aria-hidden="true"></span>
+        <button class="reset sound-toggle" type="button" id="setup-sound" aria-label="Dźwięk" aria-pressed="true">
+          <span class="sound-icon" aria-hidden="true"><span class="sound-wave"></span></span>
+        </button>
+        <button class="reset zone-close" type="button" id="close-setup" aria-label="Wróć do gry" hidden></button>
+      </header>
+      <form id="setup-form">
+        <div class="setup-overview">
+          <div class="avatar-portrait-frame" aria-hidden="true">
+            <span class="seat-avatar avatar-portrait" id="setup-portrait"></span>
           </div>
-          <div>
-            <span class="setup-account-label">Profil</span>
-            <button class="reset game-menu-button setup-profile" type="button" id="setup-profile" aria-haspopup="dialog" aria-controls="player-profile">Podaj nick</button>
-          </div>
-        </div>
-        <fieldset class="setup-help">
-          <legend>Pomoc</legend>
-          <div class="setup-help-actions">
-            <button class="stake-choice help-choice" id="setup-tutorial" type="button" aria-controls="app">Samouczek</button>
-            <button class="stake-choice help-choice" id="open-hand-guide" type="button" aria-haspopup="dialog" aria-controls="hand-guide">Układy kart</button>
-          </div>
-        </fieldset>
-        <div class="setup-actions">
-          <button type="button" class="zone-art-button zone-gold-button" id="open-online" aria-haspopup="dialog" aria-controls="online-dialog">Graj online</button>
-          <button type="button" class="zone-art-button" id="save-session" aria-haspopup="dialog" hidden disabled>Zapisz sesję</button>
-          <button type="button" class="zone-art-button" id="setup-resume" aria-haspopup="dialog" disabled>Wznów sesję</button>
-          <button type="button" class="zone-art-button" id="change-table" hidden disabled>Zmień stół</button>
-          <a class="zone-art-button" id="open-history" href="#hand-history">Historia</a>
-        </div>
-      </div>
-      <div class="setup-table-options">
-        <fieldset class="setup-stakes">
-          <legend>Stawki</legend>
-          <input type="hidden" id="setup-stakes" name="bigBlind">
-          <div class="stake-options" id="setup-stake-options"></div>
-          <p class="setup-stake-notice" id="setup-stake-notice" role="status"></p>
-        </fieldset>
-        <fieldset class="setup-buy-in">
-          <legend id="setup-buy-in-label">Wpisowe</legend>
-          <div class="setup-slider-row">
-            <div class="raise-stepper">
-              <button class="raise-step" id="setup-buy-in-less" type="button" aria-label="Zmniejsz wpisowe"><span aria-hidden="true">−</span></button>
-              <input id="setup-buy-in" name="buyIn" type="range" aria-labelledby="setup-buy-in-label">
-              <button class="raise-step" id="setup-buy-in-more" type="button" aria-label="Zwiększ wpisowe"><span aria-hidden="true">+</span></button>
+          <div class="setup-account">
+            <div>
+              <label class="setup-account-label" for="setup-bankroll">Twój bankroll</label>
+              <output class="bankroll-display setup-bankroll" id="setup-bankroll" tabindex="0" data-tooltip="Kwota do wykorzystania w trakcie gry.">
+                <span class="bankroll-icon" aria-hidden="true"></span><span data-bankroll-amount>—</span>
+              </output>
             </div>
-            <output class="setup-buy-in-amount" id="setup-buy-in-amount" for="setup-buy-in" aria-hidden="true"></output>
-          </div>
-        </fieldset>
-        <fieldset class="setup-player-control">
-          <legend id="setup-player-label">Liczba graczy <span id="setup-player-count" aria-hidden="true"></span></legend>
-          <div class="setup-slider-row">
-            <div class="raise-stepper">
-              <button class="raise-step" id="setup-players-less" type="button" aria-label="Zmniejsz liczbę graczy"><span aria-hidden="true">−</span></button>
-              <input id="setup-players" name="playerCount" type="range" step="1" aria-labelledby="setup-player-label">
-              <button class="raise-step" id="setup-players-more" type="button" aria-label="Zwiększ liczbę graczy"><span aria-hidden="true">+</span></button>
+            <div>
+              <span class="setup-account-label">Profil</span>
+              <button class="reset game-menu-button setup-profile" type="button" id="setup-profile" aria-haspopup="dialog" aria-controls="player-profile">Podaj nick</button>
             </div>
-            <div class="setup-player-icons" id="setup-player-icons" aria-hidden="true"></div>
           </div>
-        </fieldset>
-        <fieldset class="setup-backs">
-          <legend>Rewers kart</legend>
-          <div class="setup-back-options" id="setup-back-options"></div>
-        </fieldset>
-        <button class="zone-art-button setup-back-trigger" type="button" id="open-card-backs" aria-haspopup="dialog" aria-controls="card-back-dialog">Zmień rewers kart</button>
-        <div class="setup-controls">
-          <button class="zone-art-button zone-start-game" type="submit" id="start-game" autofocus><span class="zone-play-icon" aria-hidden="true"></span><span id="setup-start-label">Rozpocznij grę</span></button>
+          <fieldset class="setup-help">
+            <legend>Pomoc</legend>
+            <div class="setup-help-actions">
+              <button class="stake-choice help-choice" id="setup-tutorial" type="button" aria-controls="app">Samouczek</button>
+              <button class="stake-choice help-choice" id="open-hand-guide" type="button" aria-haspopup="dialog" aria-controls="hand-guide">Układy kart</button>
+            </div>
+          </fieldset>
+          <div class="setup-actions">
+            <button type="button" class="zone-art-button zone-gold-button" id="open-online" aria-haspopup="dialog" aria-controls="online-dialog">Graj online</button>
+            <button type="button" class="zone-art-button" id="save-session" aria-haspopup="dialog" hidden disabled>Zapisz sesję</button>
+            <button type="button" class="zone-art-button" id="setup-resume" aria-haspopup="dialog" disabled>Wznów sesję</button>
+            <button type="button" class="zone-art-button" id="change-table" hidden disabled>Zmień stół</button>
+            <a class="zone-art-button" id="open-history" href="#hand-history">Historia</a>
+          </div>
         </div>
-      </div>
-    </form>
-    <p class="menu-status" data-menu-status role="status" hidden></p>
+        <div class="setup-table-options">
+          <fieldset class="setup-stakes">
+            <legend>Stawki</legend>
+            <input type="hidden" id="setup-stakes" name="bigBlind">
+            <div class="stake-options" id="setup-stake-options"></div>
+            <p class="setup-stake-notice" id="setup-stake-notice" role="status"></p>
+          </fieldset>
+          <fieldset class="setup-buy-in">
+            <legend id="setup-buy-in-label">Wpisowe</legend>
+            <div class="setup-slider-row">
+              <div class="raise-stepper">
+                <button class="raise-step" id="setup-buy-in-less" type="button" aria-label="Zmniejsz wpisowe"><span aria-hidden="true">−</span></button>
+                <input id="setup-buy-in" name="buyIn" type="range" aria-labelledby="setup-buy-in-label">
+                <button class="raise-step" id="setup-buy-in-more" type="button" aria-label="Zwiększ wpisowe"><span aria-hidden="true">+</span></button>
+              </div>
+              <output class="setup-buy-in-amount" id="setup-buy-in-amount" for="setup-buy-in" aria-hidden="true"></output>
+            </div>
+          </fieldset>
+          <fieldset class="setup-player-control">
+            <legend id="setup-player-label">Liczba graczy <span id="setup-player-count" aria-hidden="true"></span></legend>
+            <div class="setup-slider-row">
+              <div class="raise-stepper">
+                <button class="raise-step" id="setup-players-less" type="button" aria-label="Zmniejsz liczbę graczy"><span aria-hidden="true">−</span></button>
+                <input id="setup-players" name="playerCount" type="range" step="1" aria-labelledby="setup-player-label">
+                <button class="raise-step" id="setup-players-more" type="button" aria-label="Zwiększ liczbę graczy"><span aria-hidden="true">+</span></button>
+              </div>
+              <div class="setup-player-icons" id="setup-player-icons" aria-hidden="true"></div>
+            </div>
+          </fieldset>
+          <fieldset class="setup-backs">
+            <legend>Rewers kart</legend>
+            <div class="setup-back-options" id="setup-back-options"></div>
+          </fieldset>
+          <button class="zone-art-button setup-back-trigger" type="button" id="open-card-backs" aria-haspopup="dialog" aria-controls="card-back-dialog">Zmień rewers kart</button>
+          <div class="setup-controls">
+            <button class="zone-art-button zone-start-game" type="submit" id="start-game" autofocus><span class="zone-play-icon" aria-hidden="true"></span><span id="setup-start-label">Rozpocznij grę</span></button>
+          </div>
+        </div>
+      </form>
+      <p class="menu-status" data-menu-status role="status" hidden></p>
+    </div>
   </dialog>
   <dialog class="setup-dialog zone-dialog zone-surface" id="card-back-dialog" aria-labelledby="card-back-title">
     <span class="dialog-motifs" aria-hidden="true"></span>
-    <header class="zone-dialog-heading">
-      <h2 id="card-back-title">Rewers kart</h2>
-      <button class="reset zone-close" id="close-card-backs" type="button" aria-label="Zamknij wybór rewersu"></button>
-    </header>
+    <div class="dialog-content">
+      <header class="zone-dialog-heading">
+        <h2 id="card-back-title">Rewers kart</h2>
+        <button class="reset zone-close" id="close-card-backs" type="button" aria-label="Zamknij wybór rewersu"></button>
+      </header>
+    </div>
   </dialog>
   <dialog class="setup-dialog zone-dialog zone-surface" id="hand-guide" aria-labelledby="hand-guide-title">
     <span class="dialog-motifs" aria-hidden="true"></span>
@@ -338,107 +342,113 @@
   </dialog>
   <dialog class="setup-dialog zone-dialog zone-surface" id="online-dialog" aria-labelledby="online-title">
     <span class="dialog-motifs" aria-hidden="true"></span>
-    <header class="zone-dialog-heading">
-      <h2 id="online-title">Graj online</h2>
-      <button class="reset zone-close" id="close-online-dialog" type="button" aria-label="Zamknij okno online"></button>
-    </header>
-    <div class="setup-controls" id="online-options">
-      <button class="zone-art-button zone-gold-button" id="online-create" type="button">Utwórz stół</button>
-      <button class="zone-art-button" id="online-join" type="button">Dołącz kodem</button>
-    </div>
-    <form id="online-form" hidden>
-      <div class="zone-field online-name-field"><label for="online-name">Nick przy stole</label><input id="online-name" maxlength="10" required autocomplete="nickname"></div>
-      <div class="zone-field" id="online-join-fields" hidden><label for="online-room">Kod zaproszenia</label><input id="online-room" maxlength="10" spellcheck="false" autocomplete="off" autocapitalize="characters"></div>
-      <div id="online-create-fields" hidden>
-        <fieldset class="setup-stakes">
-          <legend>Stawka</legend>
-          <div class="stake-options" id="online-stakes"></div>
-        </fieldset>
-        <div class="online-table-settings">
-          <fieldset class="setup-player-control">
-            <legend id="online-player-label">Liczba graczy</legend>
-            <div class="setup-slider-row">
-              <div class="raise-stepper">
-                <button class="raise-step" id="online-players-less" type="button" aria-label="Zmniejsz liczbę graczy">−</button>
-                <input id="online-players" type="range" min="1" max="8" value="4" aria-labelledby="online-player-label">
-                <button class="raise-step" id="online-players-more" type="button" aria-label="Zwiększ liczbę graczy">+</button>
-              </div>
-              <output class="setup-buy-in-amount" id="online-player-count" for="online-players"></output>
-            </div>
+    <div class="dialog-content">
+      <header class="zone-dialog-heading">
+        <h2 id="online-title">Graj online</h2>
+        <button class="reset zone-close" id="close-online-dialog" type="button" aria-label="Zamknij okno online"></button>
+      </header>
+      <div class="setup-controls" id="online-options">
+        <button class="zone-art-button zone-gold-button" id="online-create" type="button">Utwórz stół</button>
+        <button class="zone-art-button" id="online-join" type="button">Dołącz kodem</button>
+      </div>
+      <form id="online-form" hidden>
+        <div class="zone-field online-name-field"><label for="online-name">Nick przy stole</label><input id="online-name" maxlength="10" required autocomplete="nickname"></div>
+        <div class="zone-field" id="online-join-fields" hidden><label for="online-room">Kod zaproszenia</label><input id="online-room" maxlength="10" spellcheck="false" autocomplete="off" autocapitalize="characters"></div>
+        <div id="online-create-fields" hidden>
+          <fieldset class="setup-stakes">
+            <legend>Stawka</legend>
+            <div class="stake-options" id="online-stakes"></div>
           </fieldset>
-          <fieldset class="setup-player-control">
-            <legend id="online-bot-label">Liczba botów</legend>
-            <div class="setup-slider-row">
-              <div class="raise-stepper">
-                <button class="raise-step" id="online-bots-less" type="button" aria-label="Zmniejsz liczbę botów">−</button>
-                <input id="online-bots" type="range" min="0" max="7" value="0" aria-labelledby="online-bot-label">
-                <button class="raise-step" id="online-bots-more" type="button" aria-label="Zwiększ liczbę botów">+</button>
+          <div class="online-table-settings">
+            <fieldset class="setup-player-control">
+              <legend id="online-player-label">Liczba graczy</legend>
+              <div class="setup-slider-row">
+                <div class="raise-stepper">
+                  <button class="raise-step" id="online-players-less" type="button" aria-label="Zmniejsz liczbę graczy">−</button>
+                  <input id="online-players" type="range" min="1" max="8" value="4" aria-labelledby="online-player-label">
+                  <button class="raise-step" id="online-players-more" type="button" aria-label="Zwiększ liczbę graczy">+</button>
+                </div>
+                <output class="setup-buy-in-amount" id="online-player-count" for="online-players"></output>
               </div>
-              <output class="setup-buy-in-amount" id="online-bot-count" for="online-bots"></output>
-            </div>
-          </fieldset>
-          <fieldset class="setup-player-control">
-            <legend id="online-turn-label">Czas na ruch</legend>
-            <div class="setup-slider-row">
-              <div class="raise-stepper">
-                <button class="raise-step" id="online-time-less" type="button" aria-label="Skróć czas na ruch">−</button>
-                <input id="online-turn-time" type="range" min="15" max="90" step="5" value="30" aria-labelledby="online-turn-label">
-                <button class="raise-step" id="online-time-more" type="button" aria-label="Wydłuż czas na ruch">+</button>
+            </fieldset>
+            <fieldset class="setup-player-control">
+              <legend id="online-bot-label">Liczba botów</legend>
+              <div class="setup-slider-row">
+                <div class="raise-stepper">
+                  <button class="raise-step" id="online-bots-less" type="button" aria-label="Zmniejsz liczbę botów">−</button>
+                  <input id="online-bots" type="range" min="0" max="7" value="0" aria-labelledby="online-bot-label">
+                  <button class="raise-step" id="online-bots-more" type="button" aria-label="Zwiększ liczbę botów">+</button>
+                </div>
+                <output class="setup-buy-in-amount" id="online-bot-count" for="online-bots"></output>
               </div>
-              <output class="setup-buy-in-amount" id="online-turn-seconds" for="online-turn-time"></output>
-            </div>
-          </fieldset>
+            </fieldset>
+            <fieldset class="setup-player-control">
+              <legend id="online-turn-label">Czas na ruch</legend>
+              <div class="setup-slider-row">
+                <div class="raise-stepper">
+                  <button class="raise-step" id="online-time-less" type="button" aria-label="Skróć czas na ruch">−</button>
+                  <input id="online-turn-time" type="range" min="15" max="90" step="5" value="30" aria-labelledby="online-turn-label">
+                  <button class="raise-step" id="online-time-more" type="button" aria-label="Wydłuż czas na ruch">+</button>
+                </div>
+                <output class="setup-buy-in-amount" id="online-turn-seconds" for="online-turn-time"></output>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="setup-controls">
+          <button class="zone-art-button zone-gold-button" id="online-submit" type="submit"></button>
+          <button class="zone-art-button" id="online-back" type="button">Wróć</button>
+        </div>
+      </form>
+      <div id="online-invitation" hidden>
+        <div class="zone-field"><label for="online-code">Kod zaproszenia</label><input id="online-code" readonly></div>
+        <p id="online-waiting" role="status"></p>
+        <div class="setup-controls">
+          <button class="zone-art-button zone-gold-button" id="copy-online-code" type="button">Kopiuj kod</button>
+          <button class="zone-art-button" id="copy-online-link" type="button">Kopiuj link</button>
+          <button class="zone-art-button zone-gold-button" id="enter-online-table" type="button" hidden>Przejdź do stołu</button>
         </div>
       </div>
-      <div class="setup-controls">
-        <button class="zone-art-button zone-gold-button" id="online-submit" type="submit"></button>
-        <button class="zone-art-button" id="online-back" type="button">Wróć</button>
-      </div>
-    </form>
-    <div id="online-invitation" hidden>
-      <div class="zone-field"><label for="online-code">Kod zaproszenia</label><input id="online-code" readonly></div>
-      <p id="online-waiting" role="status"></p>
-      <div class="setup-controls">
-        <button class="zone-art-button zone-gold-button" id="copy-online-code" type="button">Kopiuj kod</button>
-        <button class="zone-art-button" id="copy-online-link" type="button">Kopiuj link</button>
-        <button class="zone-art-button zone-gold-button" id="enter-online-table" type="button" hidden>Przejdź do stołu</button>
-      </div>
+      <p class="menu-status" id="online-dialog-status" role="status" hidden></p>
     </div>
-    <p class="menu-status" id="online-dialog-status" role="status" hidden></p>
   </dialog>
   <dialog class="setup-dialog zone-dialog zone-surface" id="session-dialog" aria-labelledby="session-title">
     <span class="dialog-motifs" aria-hidden="true"></span>
-    <header class="zone-dialog-heading">
-      <span class="zone-suit" aria-hidden="true">♠</span>
-      <h2 id="session-title">Zapisz sesję</h2>
-      <button class="reset zone-close" type="button" id="close-session-dialog" aria-label="Zamknij"></button>
-    </header>
-    <form id="session-form">
-      <div class="zone-field" id="session-list-field" hidden>
-        <label id="session-list-label" for="session-list">Zapisane sesje</label>
-        <select id="session-list" disabled></select>
-      </div>
-      <div class="zone-field" id="session-name-field">
-        <label for="session-name">Nazwa sesji</label>
-        <input id="session-name" type="text" maxlength="48" autocomplete="off">
-      </div>
-      <p class="menu-status" id="session-status" role="status" hidden></p>
-      <div class="setup-controls">
-        <button class="zone-art-button" id="submit-session" type="submit">Zapisz sesję</button>
-        <button class="zone-art-button zone-cancel-button" id="cancel-session-dialog" type="button">Anuluj</button>
-      </div>
-    </form>
+    <div class="dialog-content">
+      <header class="zone-dialog-heading">
+        <span class="zone-suit" aria-hidden="true">♠</span>
+        <h2 id="session-title">Zapisz sesję</h2>
+        <button class="reset zone-close" type="button" id="close-session-dialog" aria-label="Zamknij"></button>
+      </header>
+      <form id="session-form">
+        <div class="zone-field" id="session-list-field" hidden>
+          <label id="session-list-label" for="session-list">Zapisane sesje</label>
+          <select id="session-list" disabled></select>
+        </div>
+        <div class="zone-field" id="session-name-field">
+          <label for="session-name">Nazwa sesji</label>
+          <input id="session-name" type="text" maxlength="48" autocomplete="off">
+        </div>
+        <p class="menu-status" id="session-status" role="status" hidden></p>
+        <div class="setup-controls">
+          <button class="zone-art-button" id="submit-session" type="submit">Zapisz sesję</button>
+          <button class="zone-art-button zone-cancel-button" id="cancel-session-dialog" type="button">Anuluj</button>
+        </div>
+      </form>
+    </div>
   </dialog>
   <dialog class="setup-dialog zone-dialog zone-surface" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
     <span class="dialog-motifs" aria-hidden="true"></span>
-    <header class="zone-dialog-heading">
-      <h2 id="confirm-title"></h2>
-    </header>
-    <p id="confirm-message"></p>
-    <form method="dialog" class="setup-controls">
-      <button class="zone-art-button" id="confirm-action" type="submit" value="confirm"></button>
-      <button class="zone-art-button zone-cancel-button" type="submit" value="cancel" autofocus>Anuluj</button>
-    </form>
+    <div class="dialog-content">
+      <header class="zone-dialog-heading">
+        <h2 id="confirm-title"></h2>
+      </header>
+      <p id="confirm-message"></p>
+      <form method="dialog" class="setup-controls">
+        <button class="zone-art-button" id="confirm-action" type="submit" value="confirm"></button>
+        <button class="zone-art-button zone-cancel-button" type="submit" value="cancel" autofocus>Anuluj</button>
+      </form>
+    </div>
   </dialog>
   <dialog class="setup-dialog zone-dialog zone-surface profile-dialog" id="player-profile" aria-labelledby="profile-title">
     <span class="dialog-motifs" aria-hidden="true"></span>
@@ -465,23 +475,27 @@
   </dialog>
   <dialog class="setup-dialog zone-dialog zone-surface" id="table-chat-dialog" aria-labelledby="table-chat-title">
     <span class="dialog-motifs" aria-hidden="true"></span>
-    <form id="table-chat-form">
-      <header class="zone-dialog-heading">
-        <h2 id="table-chat-title"><label for="table-chat-input">Napisz przy stole</label></h2>
-      </header>
-      <textarea id="table-chat-input" maxlength="72" rows="2" aria-describedby="table-chat-count" autofocus></textarea>
-      <output id="table-chat-count" for="table-chat-input">0/72</output>
-      <div class="setup-controls">
-        <button class="zone-art-button" type="submit" id="send-table-chat" disabled>Wyślij</button>
-        <button class="zone-art-button zone-cancel-button" type="button" id="cancel-table-chat">Anuluj</button>
-      </div>
-    </form>
+    <div class="dialog-content">
+      <form id="table-chat-form">
+        <header class="zone-dialog-heading">
+          <h2 id="table-chat-title"><label for="table-chat-input">Napisz przy stole</label></h2>
+        </header>
+        <textarea id="table-chat-input" maxlength="72" rows="2" aria-describedby="table-chat-count" autofocus></textarea>
+        <output id="table-chat-count" for="table-chat-input">0/72</output>
+        <div class="setup-controls">
+          <button class="zone-art-button" type="submit" id="send-table-chat" disabled>Wyślij</button>
+          <button class="zone-art-button zone-cancel-button" type="button" id="cancel-table-chat">Anuluj</button>
+        </div>
+      </form>
+    </div>
   </dialog>
   <dialog class="loss-dialog" id="lossDialog" role="alertdialog" aria-labelledby="loss-title">
     <span class="dialog-motifs" aria-hidden="true"></span>
-    <h2 id="loss-title">Przegrałeś</h2>
-    <div class="setup-controls">
-      <button class="zone-art-button zone-start-game" type="button" id="acknowledgeLoss" autofocus>Rozpocznij nową grę</button>
+    <div class="dialog-content">
+      <h2 id="loss-title">Przegrałeś</h2>
+      <div class="setup-controls">
+        <button class="zone-art-button zone-start-game" type="button" id="acknowledgeLoss" autofocus>Rozpocznij nową grę</button>
+      </div>
     </div>
   </dialog>
   <div class="zone-tooltip" id="poker-tooltip" role="tooltip" popover="manual" hidden></div>

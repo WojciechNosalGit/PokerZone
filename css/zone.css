@@ -275,10 +275,31 @@ body {
 
 .setup-dialog.zone-dialog {
   --zone-cut: 17px;
+  --dialog-padding: clamp(18px, 3vw, 29px);
   width: min(590px, calc(100% - 28px));
   max-block-size: calc(100% - 24px);
-  padding: clamp(18px, 3vw, 29px);
+  padding: var(--dialog-padding);
+}
+
+dialog:is(.zone-dialog, .loss-dialog):has(> .dialog-content) {
+  padding: 0;
+  overflow: clip;
+}
+
+dialog[open]:has(> .dialog-content) {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-content {
+  flex: 1;
+  min-block-size: 0;
+  min-inline-size: 0;
+  padding: var(--dialog-padding, 22px);
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #347385 transparent;
 }
 
 .zone-dialog::backdrop {
@@ -456,12 +477,12 @@ dialog.zone-surface::after {
   --setup-gap: 10px;
   --setup-column-gap: clamp(12px, 2vw, 18px);
   --setup-primary-size: 50px;
+  --dialog-padding: clamp(13px, 2vw, 19px);
   width: min(960px, calc(100% - 28px));
-  padding: clamp(13px, 2vw, 19px);
   font-size: 16px;
 }
 
-#game-setup[open] {
+#game-setup > .dialog-content {
   display: flex;
   flex-direction: column;
   gap: var(--setup-gap);
@@ -533,12 +554,13 @@ dialog.zone-surface::after {
   opacity: 0.22;
 }
 
-#game-setup > :where(.setup-heading, #setup-form, .menu-status) {
+#game-setup .dialog-content > :where(.setup-heading, #setup-form, .menu-status) {
   position: relative;
   z-index: 1;
 }
 
 .setup-heading {
+  flex-shrink: 0;
   gap: 8px;
   margin: 0;
   padding: 0;
