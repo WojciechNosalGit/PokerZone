@@ -1587,6 +1587,7 @@ dialog.zone-surface::after {
 }
 
 .raise-stepper input[type="range"] {
+  --range-thumb-size: 15px;
   appearance: none;
   height: 27px;
   background: transparent;
@@ -1608,8 +1609,8 @@ dialog.zone-surface::after {
 
 .raise-stepper input[type="range"]::-webkit-slider-thumb {
   appearance: none;
-  width: 15px;
-  height: 15px;
+  width: var(--range-thumb-size);
+  height: var(--range-thumb-size);
   margin-top: -5px;
   border: 1px solid #ffdc8c;
   border-radius: 50%;

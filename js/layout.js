@@ -20,5 +20,47 @@ const pokerLayout = (() => {
     return sideways.matches ? { x: document.documentElement.clientWidth - y, y: x } : { x, y };
   }
 
-  return { viewport, bounds, screenPoint };
+  function bindRangeDragging() {
+    // Touch dragging on a rotated range must follow its on-screen axis.
+    let drag;
+
+    function move(event) {
+      if (!sideways.matches || event.pointerId !== drag?.pointerId) return;
+      const { slider, vertical, reversed, thumbSize } = drag;
+      const rect = slider.getBoundingClientRect();
+      const length = vertical ? rect.width : rect.height;
+      const distance = vertical ? rect.right - event.clientX : event.clientY - rect.top;
+      const progress = Math.max(0, Math.min(1, (distance - thumbSize / 2) / Math.max(1, length - thumbSize)));
+      const min = Number(slider.min);
+      const max = Number(slider.max);
+      const previous = slider.value;
+      slider.valueAsNumber = min + (max - min) * (reversed ? 1 - progress : progress);
+      if (slider.value !== previous) slider.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    document.addEventListener('pointerdown', event => {
+      if (!sideways.matches || !event.isPrimary || event.button !== 0) return;
+      const slider = event.target.closest('.raise-stepper input[type="range"]:enabled');
+      if (!slider) return;
+      event.preventDefault();
+      slider.focus({ preventScroll: true });
+      slider.setPointerCapture(event.pointerId);
+      const style = getComputedStyle(slider);
+      drag = {
+        slider, pointerId: event.pointerId, initialValue: slider.value,
+        vertical: style.writingMode.startsWith('vertical'), reversed: style.direction === 'rtl',
+        thumbSize: parseFloat(style.getPropertyValue('--range-thumb-size')) || 0
+      };
+      move(event);
+    });
+    document.addEventListener('pointermove', move);
+    document.addEventListener('lostpointercapture', event => {
+      if (event.pointerId !== drag?.pointerId) return;
+      const { slider, initialValue } = drag;
+      drag = undefined;
+      if (slider.value !== initialValue) slider.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+
+  return { viewport, bounds, screenPoint, bindRangeDragging };
 })();

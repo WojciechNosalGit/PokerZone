@@ -8,6 +8,10 @@
     --phone-safe-left: env(safe-area-inset-left, 0px);
   }
 
+  .raise-stepper input[type="range"]:enabled {
+    touch-action: none;
+  }
+
   .wrap {
     --table-status-height: 0px;
     --phone-header-height: clamp(27px, calc(var(--phone-height) * .085), 41px);
