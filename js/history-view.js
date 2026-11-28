@@ -54,28 +54,19 @@ function createPokerHistoryView(root, history, { online = false } = {}) {
     }).join('');
   }
 
-  function reviewHTML(hand) {
-    const { verdict, notes, simulated } = pokerHandReview.assess(hand);
-    const breakdown = notes.length
-      ? `<ul>${notes.map(note => `<li><strong>${streetNames[note.street]} · ${actionLabels[note.type]}</strong><div>${escapeHTML(note.text)}</div></li>`).join('')}</ul>`
-      : '<p>Rozdanie skończyło się przed Twoim pierwszym ruchem.</p>';
-    const method = simulated ? '<p class="hint">Szacunki zakładają losowe karty rywali. Ich rzeczywiste zakresy i dalsze zakłady mogą zmienić ocenę.</p>' : '';
-    return `<strong class="review-verdict">${escapeHTML(verdict)}</strong>${breakdown}${method}`;
-  }
-
   function renderEntry(hand) {
     const item = document.createElement('details');
     item.className = 'history-hand';
     const { hero, board, opponents, ending } = hand;
     const positions = pokerGame.positionsForHand(hand.dealerSeat, [0, ...opponents.map(opponent => opponent.seat)]);
     const net = hero.endingStack - hero.startingStack;
-    const delta = (net > 0 ? '+' : net < 0 ? '−' : '') + money(Math.abs(net)) + ' ż.';
+    const delta = (net > 0 ? '+' : net < 0 ? '−' : '') + money(Math.abs(net));
     const date = new Date(hand.finishedAt);
     const fullTime = date.toLocaleString('pl-PL');
     const shortTime = date.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
     const actionList = hero.actions.map(action => {
       const amount = action.type === 'raise' ? action.betTo : action.chips;
-      const chips = amount > 0 ? ' ' + money(amount) + ' ż.' : '';
+      const chips = amount > 0 ? ' ' + money(amount) : '';
       return `<li>${streetNames[action.street]} · ${actionLabels[action.type]}${chips}</li>`;
     }).join('');
     item.innerHTML = `
@@ -89,25 +80,15 @@ function createPokerHistoryView(root, history, { online = false } = {}) {
           <div><strong>Twoje karty</strong>${showCards(hero.cards)}</div>
           <div><strong>Karty wspólne</strong>${board.length ? showCards(board) : '<div class="hint">Brak odkrytych kart</div>'}</div>
         </div>
-        <p>${ending === 'showdown' ? 'Showdown' : 'Rozdanie zakończone pasem'} · Pula ${money(hand.pot)} ż. · Twoja wypłata ${money(hero.payout)} ż.</p>
+        <p>${ending === 'showdown' ? 'Showdown' : 'Rozdanie zakończone pasem'} · Pula ${money(hand.pot)} · Twoja wypłata ${money(hero.payout)}</p>
         <strong>Twoje akcje</strong>
         ${actionList ? `<ol class="history-action-list">${actionList}</ol>` : '<p class="hint">Brak decyzji w tym rozdaniu.</p>'}
-        <section class="hand-review" aria-label="Ocena rozegrania">
-          <h3>Ocena rozegrania</h3>
-          <div class="hand-review-content"></div>
-        </section>
         ${ending === 'fold' && !online ? '<label class="history-reveal"><input type="checkbox"> Pokaż karty przeciwników</label>' : ''}
         <div class="history-cards history-opponents" aria-label="Karty przeciwników">${showOpponents(opponents, positions, false)}</div>
       </div>`;
     const reveal = item.querySelector('input');
     const cards = item.querySelector('.history-opponents');
     reveal?.addEventListener('change', () => { cards.innerHTML = showOpponents(opponents, positions, reveal.checked); });
-    let reviewed = false;
-    item.addEventListener('toggle', () => {
-      if (!item.open || reviewed) return;
-      item.querySelector('.hand-review-content').innerHTML = reviewHTML(hand);
-      reviewed = true;
-    });
     return item;
   }
 

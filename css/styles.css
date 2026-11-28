@@ -1032,34 +1032,6 @@ button:disabled {
   padding-left: 23px;
 }
 
-.hand-review {
-  margin: 14px 0;
-  padding: 11px 12px;
-  border: 1px solid #3c5a6d;
-  border-radius: 9px;
-  background: #192b3a;
-}
-
-.hand-review h3 {
-  margin: 0 0 6px;
-  font-size: 14px;
-}
-
-.review-verdict {
-  color: var(--gold);
-}
-
-.hand-review ul {
-  display: grid;
-  gap: 8px;
-  margin: 8px 0 0;
-  padding-left: 19px;
-}
-
-.hand-review p {
-  margin: 7px 0 0;
-}
-
 .history-reveal {
   display: block;
   margin-bottom: 10px;
