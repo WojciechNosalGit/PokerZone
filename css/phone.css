@@ -1224,6 +1224,13 @@
   #game-setup .setup-buy-in { grid-area: buy-in; }
   #game-setup .setup-player-control { grid-area: players; }
 
+  #game-setup .setup-stake-notice:not(:empty) {
+    margin: 4px 0 0;
+    color: #ffda88;
+    font-size: clamp(10px, calc(var(--phone-height) * .036), 14px);
+    line-height: 1.25;
+  }
+
   #game-setup .setup-help-actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

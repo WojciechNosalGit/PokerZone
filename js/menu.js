@@ -27,6 +27,8 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   const changeTableButton = setup.querySelector('#change-table');
   const selectedStake = setup.querySelector('#setup-stakes');
   const stakeList = setup.querySelector('#setup-stake-options');
+  const stakeNotice = setup.querySelector('#setup-stake-notice');
+  const phone = matchMedia('(pointer: coarse) and (max-width: 560px), (pointer: coarse) and (max-height: 560px)');
   const balanceDisplay = setup.querySelector('#setup-bankroll [data-bankroll-amount]');
   const buyInSlider = setup.querySelector('#setup-buy-in');
   const buyInDisplay = setup.querySelector('#setup-buy-in-amount');
@@ -58,12 +60,18 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
     button.textContent = `NL ${smallBlind}/${bigBlind}`;
     button.dataset.bigBlind = String(bigBlind);
     button.addEventListener('click', () => {
-      if (buyInRange(bigBlind, setupFunds())) selectedStake.value = String(bigBlind);
+      if (!buyInRange(bigBlind, setupFunds())) {
+        if (phone.matches) stakeNotice.textContent = `${button.textContent} wymaga bankrolla ${formatAmount(buyIn)}.`;
+        return;
+      }
+      stakeNotice.textContent = '';
+      selectedStake.value = String(bigBlind);
       refreshStakes();
     });
     stakeList.append(button);
     return { button, bigBlind, buyIn };
   });
+  phone.addEventListener('change', () => { stakeNotice.textContent = ''; });
   playerCount.min = String(minPlayers);
   playerCount.max = String(maxPlayers);
   playerCount.value = String(defaultPlayers);
@@ -110,7 +118,6 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   const backOptions = backChoices.querySelector('#setup-back-options');
   const backTrigger = setup.querySelector('#open-card-backs');
   const backDialog = document.querySelector('#card-back-dialog');
-  const phone = matchMedia('(pointer: coarse) and (max-width: 560px), (pointer: coarse) and (max-height: 560px)');
   const backInputs = [];
 
   function applyCardBack(value) {
@@ -252,6 +259,7 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
     playerCount.value = String(change ? state.players.length : defaultPlayers);
     if (!state) historyPanel.hidden = true;
     setupStatus.hidden = true;
+    stakeNotice.textContent = '';
     updatePlayerCount();
     refreshStakes();
     refreshSessionActions();
