@@ -150,13 +150,7 @@
           button.addEventListener('click', async () => {
             phone.removeEventListener('change', resolve);
             button.disabled = true;
-            try {
-              if (phone.matches && document.fullscreenEnabled && !document.fullscreenElement) {
-                await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
-              }
-            } catch {
-              // Open the game menu even if the browser declines fullscreen.
-            }
+            await pokerLayout.setFullscreen(true);
             resolve();
           }, { once: true });
         });
@@ -220,6 +214,9 @@
           <span class="bankroll-icon" aria-hidden="true"></span><span data-bankroll-amount>—</span>
         </output>
         <div class="header-actions">
+          <button class="reset game-menu-button fullscreen-toggle" type="button" id="fullscreen-toggle" aria-label="Włącz pełny ekran" hidden>
+            <span class="fullscreen-icon" aria-hidden="true"></span><span class="fullscreen-label">Pełny ekran</span>
+          </button>
           <div id="leave-table-action" hidden>
             <button class="reset game-menu-button leave-table-button" type="button" id="leaveTable" aria-haspopup="dialog" aria-controls="confirm-dialog" data-tooltip="Żetony spoza puli wrócą do bankrolla. Możesz wybrać inny stół.">Opuść stół</button>
           </div>

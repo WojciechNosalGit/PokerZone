@@ -76,6 +76,27 @@
     white-space: nowrap;
   }
 
+  .header-actions .fullscreen-toggle:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  :fullscreen .fullscreen-toggle {
+    border-color: var(--zone-selected-edge);
+    color: var(--zone-selected-text);
+  }
+
+  .fullscreen-icon {
+    inline-size: 14px;
+    block-size: 14px;
+    border: 2px solid currentColor;
+    mask-image:
+      linear-gradient(to right, #000 36%, transparent 36% 64%, #000 64%),
+      linear-gradient(to bottom, #000 36%, transparent 36% 64%, #000 64%);
+    mask-composite: intersect;
+  }
+
   .header-bankroll {
     grid-area: 1 / 2;
     gap: 5px;
@@ -1595,6 +1616,13 @@
     min-height: clamp(21px, calc(var(--phone-height) * .061), 30px);
     padding: 0;
     font-size: 19px;
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-width: 590px),
+    (pointer: coarse) and (orientation: portrait) and (max-height: 590px) {
+  .fullscreen-toggle .fullscreen-label {
+    display: none;
   }
 }
 

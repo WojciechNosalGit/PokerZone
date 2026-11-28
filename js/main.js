@@ -2,6 +2,7 @@
 
 (() => {
   pokerLayout.bindRangeDragging();
+  pokerLayout.bindFullscreenToggle(document.querySelector('#fullscreen-toggle'));
   const historyPanel = document.querySelector('#hand-history');
   const history = createPokerHistory(state => renderHistory(state));
   const renderHistory = createPokerHistoryView(historyPanel, history);

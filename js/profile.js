@@ -16,6 +16,7 @@ function createPokerProfile(dialog, onSave) {
   const preview = dialog.querySelector('#profile-avatar-preview');
   const gallery = dialog.querySelector('#profile-avatar-gallery');
   const status = dialog.querySelector('#profile-status');
+  const closeButton = dialog.querySelector('#close-profile');
   let profile = profileWithNickname('', '');
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -120,6 +121,8 @@ function createPokerProfile(dialog, onSave) {
     draftAvatar = player ? (player.avatarSelected ? player.avatar : '') : profile.avatar;
     showStatus();
     updatePreview();
+    closeButton.autofocus = pokerLayout.isPhoneFullscreen();
+    name.autofocus = !closeButton.autofocus;
     dialog.showModal();
     form.scrollTop = 0;
     for (const { options, choices, updateArrows } of rows) {
@@ -142,7 +145,7 @@ function createPokerProfile(dialog, onSave) {
     onSave(profile);
     dialog.close();
   });
-  for (const button of dialog.querySelectorAll('#cancel-profile, #close-profile')) {
+  for (const button of [dialog.querySelector('#cancel-profile'), closeButton]) {
     button.addEventListener('click', () => dialog.close());
   }
 

@@ -21,6 +21,36 @@ const pokerLayout = (() => {
     return sideways.matches ? { x: document.documentElement.clientWidth - y, y: x } : { x, y };
   }
 
+  function isPhoneFullscreen() {
+    return phone.matches && Boolean(document.fullscreenElement);
+  }
+
+  async function setFullscreen(enabled) {
+    if (!phone.matches || !document.fullscreenEnabled || enabled === Boolean(document.fullscreenElement)) return;
+    try {
+      if (enabled) await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+      else await document.exitFullscreen();
+    } catch {
+      // Play continues in the current view if the browser declines.
+    }
+  }
+
+  function bindFullscreenToggle(button) {
+    const label = button.querySelector('.fullscreen-label');
+    function update() {
+      const active = Boolean(document.fullscreenElement);
+      const action = active ? 'Wyłącz pełny ekran' : 'Włącz pełny ekran';
+      button.hidden = !phone.matches || !document.fullscreenEnabled;
+      button.setAttribute('aria-label', action);
+      button.dataset.tooltip = action;
+      label.textContent = active ? 'Zwykły widok' : 'Pełny ekran';
+    }
+    button.addEventListener('click', () => { void setFullscreen(!document.fullscreenElement); });
+    document.addEventListener('fullscreenchange', update);
+    phone.addEventListener('change', update);
+    update();
+  }
+
   function bindRangeDragging() {
     // Touch dragging on a rotated range must follow its on-screen axis.
     let drag;
@@ -63,5 +93,5 @@ const pokerLayout = (() => {
     });
   }
 
-  return { phone, viewport, bounds, screenPoint, bindRangeDragging };
+  return { phone, viewport, bounds, screenPoint, isPhoneFullscreen, setFullscreen, bindFullscreenToggle, bindRangeDragging };
 })();

@@ -11,6 +11,7 @@ function createPokerChat(root, dialog, game, onlineTable = () => null) {
   const input = dialog.querySelector('textarea');
   const count = dialog.querySelector('#table-chat-count');
   const send = dialog.querySelector('#send-table-chat');
+  const cancel = dialog.querySelector('#cancel-table-chat');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const messages = new Map();
   let sessionId;
@@ -117,6 +118,8 @@ function createPokerChat(root, dialog, game, onlineTable = () => null) {
     if (pausedGame) game.pause();
     form.reset();
     updateDraft();
+    cancel.autofocus = pokerLayout.isPhoneFullscreen();
+    input.autofocus = !cancel.autofocus;
     dialog.showModal();
   });
   input.addEventListener('input', updateDraft);
@@ -132,7 +135,7 @@ function createPokerChat(root, dialog, game, onlineTable = () => null) {
     } else publish(player, text);
     dialog.close();
   });
-  dialog.querySelector('#cancel-table-chat').addEventListener('click', () => dialog.close());
+  cancel.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     const resumeGame = pausedGame;

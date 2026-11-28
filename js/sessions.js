@@ -81,10 +81,10 @@ function createPokerSessions(dialog, game, confirmAction) {
     showStatus('');
     dialog.returnValue = '';
     dialog.showModal();
-    if (saving) {
+    if (saving && !pokerLayout.isPhoneFullscreen()) {
       name.focus();
       name.select();
-    } else list.focus();
+    } else if (!saving) list.focus();
     return true;
   }
 

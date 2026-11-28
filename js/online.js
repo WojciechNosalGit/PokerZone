@@ -167,7 +167,7 @@ function createPokerOnline(dialog, { enter, preview, update, leave, onProfile, o
       leave('');
       showStep('join');
       dialog.showModal();
-      roomField.focus();
+      focusSetupField(roomField);
     }
     showNotice(message);
   }
@@ -472,8 +472,13 @@ function createPokerOnline(dialog, { enter, preview, update, leave, onProfile, o
     }
   }
 
-  find('#online-create').addEventListener('click', () => { showStep('create'); name.focus(); });
-  find('#online-join').addEventListener('click', () => { showStep('join'); roomField.focus(); });
+  function focusSetupField(field) {
+    if (pokerLayout.isPhoneFullscreen()) back.focus({ preventScroll: true });
+    else field.focus();
+  }
+
+  find('#online-create').addEventListener('click', () => { showStep('create'); focusSetupField(name); });
+  find('#online-join').addEventListener('click', () => { showStep('join'); focusSetupField(roomField); });
   back.addEventListener('click', () => {
     const previous = mode;
     showStep(null);
