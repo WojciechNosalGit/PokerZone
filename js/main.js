@@ -224,8 +224,11 @@
     (trigger ?? menuButton).focus({ preventScroll: true });
   });
   updateBankroll();
-  openSetup();
-  online.open(profile.current(), true);
+  void finishPokerStartup().then(ready => {
+    if (!ready) return;
+    openSetup();
+    online.open(profile.current(), true);
+  });
 
   const { rank5, score7, compareScore } = pokerCards;
   const { getState, act, newGame, startHand, estimateEquity } = game;

@@ -1,15 +1,157 @@
 <!doctype html>
-<html lang="pl" data-card-back="four-color">
+<html lang="pl" data-card-back="four-color" data-game-loading>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="pokerzone-online-url" content="wss://pokerzone-online.onrender.com/ws">
   <title>PokerZone</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/deck-themes.css">
-  <link rel="stylesheet" href="css/zone.css">
-  <link rel="stylesheet" href="css/phone.css">
+  <style>
+    html[data-game-loading] { background-color: #07131d; color-scheme: dark; }
+    html[data-game-loading] body { margin: 0; background: none; }
+    html[data-game-loading] body > :not(#startup-screen) { display: none !important; }
+
+    #startup-screen {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #f3f6fa;
+      font: 700 14px/1.4 system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .startup-content {
+      display: grid;
+      justify-items: center;
+      gap: 11px;
+      width: min(86%, 390px);
+    }
+
+    .startup-content img { display: block; width: 100%; height: auto; margin-bottom: 4px; }
+    #startup-status { margin: 0; }
+    .startup-progress, .startup-progress-fill, .startup-progress-fill::after { box-sizing: border-box; }
+
+    .startup-progress {
+      position: relative;
+      width: 91%;
+      height: 9px;
+      border: 1px solid #4f6776;
+      border-radius: 999px;
+      background: #0c1d28;
+    }
+
+    .startup-progress-fill {
+      position: absolute;
+      inset: -1px auto -1px -1px;
+      width: 88%;
+      border: 1px solid #ffc762;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ce790f, #ffc457 85%, #ffe17e);
+      animation: startup-progress 950ms ease-out both;
+      transition: width 120ms ease-out;
+    }
+
+    .startup-progress-fill::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -8px;
+      width: 16px;
+      height: 16px;
+      translate: 0 -50%;
+      border: 1px solid #ffe7b7;
+      border-radius: 50%;
+      background: radial-gradient(circle, #98252a 0 44%, #ffdbb2 45% 56%, transparent 57%),
+        repeating-conic-gradient(#fff1d9 0 18deg, #bc3335 18deg 45deg);
+      box-shadow: 0 2px 3px #0009;
+    }
+
+    #startup-screen[data-ready] .startup-progress-fill { width: 100%; animation: none; }
+    #startup-screen[data-error] .startup-progress { display: none; }
+    #startup-retry {
+      padding: 7px 13px;
+      border: 1px solid #b8833c;
+      border-radius: 6px;
+      background: #322719;
+      color: #ffdb90;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    @keyframes startup-progress { from { width: 5%; } to { width: 88%; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .startup-progress-fill { animation: none; transition: none; }
+    }
+
+    @media (pointer: coarse) and (max-width: 560px) and (orientation: portrait) {
+      #startup-screen {
+        inset: 0 auto auto 0;
+        width: 100dvh;
+        height: 100dvw;
+        transform: translateX(100dvw) rotate(90deg);
+        transform-origin: top left;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/styles.css" media="print" data-game-style>
+  <link rel="stylesheet" href="css/deck-themes.css" media="print" data-game-style>
+  <link rel="stylesheet" href="css/zone.css" media="print" data-game-style>
+  <link rel="stylesheet" href="css/phone.css" media="print" data-game-style>
+  <script>
+    const finishPokerStartup = (() => {
+      const styles = [...document.querySelectorAll('[data-game-style]')];
+      const loaded = Promise.all(styles.map(link => new Promise(resolve => {
+        if (link.sheet) resolve(true);
+        else {
+          link.addEventListener('load', () => resolve(true), { once: true });
+          link.addEventListener('error', () => resolve(false), { once: true });
+        }
+      })));
+      const minimumVisible = new Promise(resolve => {
+        function waitForScreen() {
+          if (document.querySelector('#startup-screen')) {
+            requestAnimationFrame(() => setTimeout(resolve, 1000));
+          } else {
+            requestAnimationFrame(waitForScreen);
+          }
+        }
+        requestAnimationFrame(waitForScreen);
+      });
+      let appReady = false;
+
+      function showStartupError() {
+        const screen = document.querySelector('#startup-screen');
+        if (screen.hasAttribute('data-error')) return;
+        screen.dataset.error = '';
+        document.querySelector('#startup-status').textContent = 'Nie udało się wczytać PokerZone.';
+        const retry = document.querySelector('#startup-retry');
+        retry.hidden = false;
+        retry.addEventListener('click', () => location.reload());
+      }
+
+      window.addEventListener('load', () => {
+        if (!appReady) showStartupError();
+      }, { once: true });
+
+      return async () => {
+        appReady = true;
+        const [stylesReady] = await Promise.all([loaded, minimumVisible]);
+        if (stylesReady.includes(false)) {
+          showStartupError();
+          return false;
+        }
+        const screen = document.querySelector('#startup-screen');
+        screen.dataset.ready = '';
+        for (const link of styles) link.media = 'all';
+        await new Promise(resolve => setTimeout(resolve, 120));
+        screen.remove();
+        document.documentElement.removeAttribute('data-game-loading');
+        return true;
+      };
+    })();
+  </script>
   <script defer src="js/layout.js"></script>
   <script defer src="js/cards.js"></script>
   <script defer src="js/avatars.js"></script>
@@ -31,6 +173,15 @@
   <script defer src="js/main.js"></script>
 </head>
 <body>
+  <section id="startup-screen" aria-labelledby="startup-status">
+    <div class="startup-content">
+      <img src="assets/images/pokerzone-logo.webp" alt="PokerZone" width="768" height="118" fetchpriority="high">
+      <div class="startup-progress" aria-hidden="true"><div class="startup-progress-fill"></div></div>
+      <p id="startup-status" role="status">Wczytywanie gry…</p>
+      <button id="startup-retry" type="button" hidden>Spróbuj ponownie</button>
+      <noscript>PokerZone wymaga włączonego JavaScriptu.</noscript>
+    </div>
+  </section>
   <div class="page-motifs" aria-hidden="true"></div>
   <main class="wrap">
     <header class="topline">
