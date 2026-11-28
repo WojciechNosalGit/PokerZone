@@ -106,7 +106,11 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
   higherBuyIn.addEventListener('click', () => { buyInSlider.stepUp(); rememberBuyIn(); });
 
   const cardBackKey = 'poker-lab-card-back';
-  const backOptions = setup.querySelector('#setup-back-options');
+  const backChoices = setup.querySelector('.setup-backs');
+  const backOptions = backChoices.querySelector('#setup-back-options');
+  const backTrigger = setup.querySelector('#open-card-backs');
+  const backDialog = document.querySelector('#card-back-dialog');
+  const phone = matchMedia('(pointer: coarse) and (max-width: 560px), (pointer: coarse) and (max-height: 560px)');
   const backInputs = [];
 
   function applyCardBack(value) {
@@ -151,6 +155,28 @@ function bindPokerMenu(menuButton, setup, game, effects, openProfile) {
     backOptions.append(tile);
   }
   applyCardBack(savedBack);
+
+  function placeBackChoices() {
+    if (phone.matches) {
+      backDialog.append(backChoices);
+    } else {
+      backTrigger.before(backChoices);
+      if (backDialog.open) backDialog.close();
+    }
+  }
+
+  placeBackChoices();
+  phone.addEventListener('change', placeBackChoices);
+  backTrigger.addEventListener('click', () => {
+    backDialog.showModal();
+    backOptions.querySelector('input:checked')?.focus({ preventScroll: true });
+  });
+  backDialog.querySelector('#close-card-backs').addEventListener('click', () => backDialog.close());
+  backDialog.addEventListener('close', () => {
+    if (!setup.open) return;
+    const target = phone.matches ? backTrigger : backOptions.querySelector('input:checked');
+    target?.focus({ preventScroll: true });
+  });
 
   async function confirmAction(title, message, action) {
     if (pendingConfirmation && (confirmation.open || await pendingConfirmation)) return false;

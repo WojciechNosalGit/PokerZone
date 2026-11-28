@@ -1241,8 +1241,17 @@
   }
 
   #game-setup .setup-backs {
+    display: none;
+  }
+
+  #game-setup .setup-back-trigger {
     grid-area: backs;
-    margin: 0;
+    display: inline-flex;
+    align-self: end;
+    min-block-size: var(--setup-control);
+    padding: 4px 8px;
+    font-size: inherit;
+    -webkit-tap-highlight-color: transparent;
   }
 
   #game-setup fieldset legend {
@@ -1250,21 +1259,50 @@
     line-height: 1.15;
   }
 
-  #game-setup .setup-back-options {
-    gap: var(--setup-gap);
+  #card-back-dialog {
+    --back-preview-size: clamp(26px, calc(var(--phone-height) * .145), 49px);
+    width: min(460px, calc(var(--phone-width) - 14px));
+    padding: clamp(9px, calc(var(--phone-height) * .034), 16px);
   }
 
-  #game-setup .setup-back-option {
-    min-block-size: clamp(30px, calc(var(--phone-height) * .132), 61px);
-    gap: 2px;
-    padding: 3px;
-    font-size: clamp(9px, calc(var(--phone-height) * .027), 12px);
+  #card-back-dialog .zone-dialog-heading {
+    margin-block-end: clamp(7px, calc(var(--phone-height) * .027), 13px);
+    padding-block-end: 5px;
+  }
+
+  #card-back-dialog .zone-dialog-heading h2 {
+    font-size: clamp(17px, calc(var(--phone-height) * .064), 25px);
+  }
+
+  #card-back-dialog .zone-close {
+    width: clamp(26px, calc(var(--phone-height) * .088), 38px);
+    height: clamp(26px, calc(var(--phone-height) * .088), 38px);
+  }
+
+  #card-back-dialog .setup-backs {
+    margin: 0;
+  }
+
+  #card-back-dialog .setup-backs legend {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  #card-back-dialog .setup-back-options {
+    gap: clamp(5px, calc(var(--phone-height) * .023), 10px);
+  }
+
+  #card-back-dialog .setup-back-option {
+    min-block-size: 0;
+    gap: 5px;
+    padding: 5px 3px;
+    font-size: clamp(10px, calc(var(--phone-height) * .037), 14px);
     line-height: 1.1;
   }
 
-  #game-setup .setup-back-preview {
-    width: clamp(12px, calc(var(--phone-height) * .055), 26px);
-    height: clamp(16px, calc(var(--phone-height) * .073), 34px);
+  #card-back-dialog .setup-back-preview {
+    width: var(--back-preview-size);
+    height: calc(var(--back-preview-size) * 1.36);
   }
 
   #game-setup .setup-controls {

@@ -1279,6 +1279,10 @@ dialog.zone-surface::after {
     var(--button-fill);
 }
 
+.zone-art-button.setup-back-trigger {
+  display: none;
+}
+
 .zone-gold-button {
   --button-edge: var(--zone-selected-edge);
   --button-corner: #e8b7636e;

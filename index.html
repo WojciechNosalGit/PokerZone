@@ -273,6 +273,7 @@
         <legend>Rewers kart</legend>
         <div class="setup-back-options" id="setup-back-options"></div>
       </fieldset>
+      <button class="zone-art-button setup-back-trigger" type="button" id="open-card-backs" aria-haspopup="dialog" aria-controls="card-back-dialog">Zmień rewers kart</button>
       <div class="setup-controls">
         <button class="zone-art-button zone-start-game" type="submit" id="start-game" autofocus><span class="zone-play-icon" aria-hidden="true"></span><span id="setup-start-label">Rozpocznij grę</span></button>
       </div>
@@ -285,6 +286,13 @@
       <a class="zone-art-button" id="open-history" href="#hand-history">Historia</a>
     </div>
     <p class="menu-status" data-menu-status role="status" hidden></p>
+  </dialog>
+  <dialog class="setup-dialog zone-dialog zone-surface" id="card-back-dialog" aria-labelledby="card-back-title">
+    <span class="dialog-motifs" aria-hidden="true"></span>
+    <header class="zone-dialog-heading">
+      <h2 id="card-back-title">Rewers kart</h2>
+      <button class="reset zone-close" id="close-card-backs" type="button" aria-label="Zamknij wybór rewersu"></button>
+    </header>
   </dialog>
   <dialog class="setup-dialog zone-dialog zone-surface" id="hand-guide" aria-labelledby="hand-guide-title">
     <span class="dialog-motifs" aria-hidden="true"></span>
