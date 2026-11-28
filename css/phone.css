@@ -1637,15 +1637,26 @@
     overflow: hidden;
   }
 
-  .wrap {
+  .game-viewport {
     position: fixed;
+    inset: 0 0 auto;
+    height: var(--phone-width);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior: contain;
+    /* Below the rotated table, the history panels extend to the left. */
+    direction: rtl;
+    scrollbar-width: none;
+  }
+
+  .wrap {
+    position: absolute;
     inset: 0 auto auto 0;
     width: var(--phone-width);
     max-width: none;
-    height: var(--phone-height);
+    min-height: var(--phone-height);
     margin: 0;
-    overflow: auto;
-    overscroll-behavior: contain;
+    direction: ltr;
     transform: translateX(var(--phone-height)) rotate(90deg);
     transform-origin: top left;
   }

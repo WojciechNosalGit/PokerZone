@@ -183,28 +183,30 @@
     </div>
   </section>
   <div class="page-motifs" aria-hidden="true"></div>
-  <main class="wrap">
-    <header class="topline">
-      <h1 class="zone-brand"><span class="zone-visually-hidden">PokerZone</span></h1>
-      <output class="bankroll-display header-bankroll" id="header-bankroll" tabindex="0" aria-label="Twój bankroll" data-tooltip="Kwota do wykorzystania w trakcie gry.">
-        <span class="bankroll-icon" aria-hidden="true"></span><span data-bankroll-amount>—</span>
-      </output>
-      <div class="header-actions">
-        <div id="leave-table-action" hidden>
-          <button class="reset game-menu-button leave-table-button" type="button" id="leaveTable" aria-haspopup="dialog" aria-controls="game-setup" data-tooltip="Żetony spoza puli wrócą do bankrolla. Możesz wybrać inny stół.">Opuść stół</button>
+  <main class="game-viewport">
+    <div class="wrap">
+      <header class="topline">
+        <h1 class="zone-brand"><span class="zone-visually-hidden">PokerZone</span></h1>
+        <output class="bankroll-display header-bankroll" id="header-bankroll" tabindex="0" aria-label="Twój bankroll" data-tooltip="Kwota do wykorzystania w trakcie gry.">
+          <span class="bankroll-icon" aria-hidden="true"></span><span data-bankroll-amount>—</span>
+        </output>
+        <div class="header-actions">
+          <div id="leave-table-action" hidden>
+            <button class="reset game-menu-button leave-table-button" type="button" id="leaveTable" aria-haspopup="dialog" aria-controls="game-setup" data-tooltip="Żetony spoza puli wrócą do bankrolla. Możesz wybrać inny stół.">Opuść stół</button>
+          </div>
+          <button class="reset game-menu-button leave-table-button" type="button" id="end-tutorial" aria-haspopup="dialog" aria-controls="game-setup" hidden>Zakończ samouczek</button>
+          <button class="reset game-menu-button" type="button" id="back-online-seats" aria-haspopup="dialog" aria-controls="online-dialog" hidden>Wróć</button>
+          <button class="reset game-menu-button" type="button" id="show-online-invite" aria-haspopup="dialog" aria-controls="online-dialog" hidden>Zaproś</button>
+          <button class="reset game-menu-button leave-table-button" type="button" id="end-online" aria-haspopup="dialog" aria-controls="game-setup" hidden>Opuść stół online</button>
+          <button class="reset game-menu-button" type="button" id="game-menu" aria-haspopup="dialog" aria-controls="game-setup">Menu</button>
         </div>
-        <button class="reset game-menu-button leave-table-button" type="button" id="end-tutorial" aria-haspopup="dialog" aria-controls="game-setup" hidden>Zakończ samouczek</button>
-        <button class="reset game-menu-button" type="button" id="back-online-seats" aria-haspopup="dialog" aria-controls="online-dialog" hidden>Wróć</button>
-        <button class="reset game-menu-button" type="button" id="show-online-invite" aria-haspopup="dialog" aria-controls="online-dialog" hidden>Zaproś</button>
-        <button class="reset game-menu-button leave-table-button" type="button" id="end-online" aria-haspopup="dialog" aria-controls="game-setup" hidden>Opuść stół online</button>
-        <button class="reset game-menu-button" type="button" id="game-menu" aria-haspopup="dialog" aria-controls="game-setup">Menu</button>
+      </header>
+      <p class="online-table-status" id="online-table-status" role="status" hidden></p>
+      <div class="game-content">
+        <div id="app" aria-live="polite"></div>
+        <section class="panel hand-history" id="hand-history" aria-labelledby="hand-history-title" hidden></section>
+        <section class="panel hand-history" id="online-hand-history" aria-labelledby="online-hand-history-title" hidden></section>
       </div>
-    </header>
-    <p class="online-table-status" id="online-table-status" role="status" hidden></p>
-    <div class="game-content">
-      <div id="app" aria-live="polite"></div>
-      <section class="panel hand-history" id="hand-history" aria-labelledby="hand-history-title" hidden></section>
-      <section class="panel hand-history" id="online-hand-history" aria-labelledby="online-hand-history-title" hidden></section>
     </div>
   </main>
   <dialog class="setup-dialog zone-dialog zone-surface" id="game-setup" aria-labelledby="setup-title" closedby="none">
