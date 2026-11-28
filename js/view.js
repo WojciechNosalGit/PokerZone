@@ -300,7 +300,7 @@ const pokerView = (() => {
    </div>`;
   }
 
-  function controlsHTML(state, { pot, min, outgoing, returning, returningWagers, tutorial, online, payouts }) {
+  function controlsHTML(state, { pot, min, outgoing, returning, returningWagers, enteringPresets, tutorial, online, payouts }) {
     const { smallBlind, bigBlind } = state;
     const player = state.players[0];
     const connected = !online || online.connected;
@@ -360,7 +360,7 @@ const pokerView = (() => {
    ${stepperHTML('', 'Stawka w żetonach', 'o jeden small blind', chipRange)}
    <output id="raiseTo" for="raiseSlider raiseSliderSecondary raiseLess raiseMore raiseLessSecondary raiseMoreSecondary" aria-label="Stawka w żetonach">${escapeHTML(amount)}</output>
    ${stepperHTML('Secondary', 'Stawka w big blindach', 'w big blindach', blindRange)}
-   <div class="raise-presets">
+   <div class="raise-presets${enteringPresets ? ' raise-presets-enter' : ''}">
     ${presets.map(([label, amount], index) => `<button type="button" ${preflop && index === 2 ? 'id="raiseBlindPreset"' : ''} data-raise-to="${amount}" aria-pressed="false" ${canRaise && amount >= lowerLimit && amount <= max ? '' : 'disabled'}>${label}</button>`).join('')}
    </div>
   </div><div class="action-grid${complete ? ' round-complete' : ''}${outgoing ? ' round-transition' : ''}${returning ? ' round-start' : ''}">
@@ -579,6 +579,7 @@ const pokerView = (() => {
       const previousNextHand = !restored && sameSession && previousPhase === 'finished' && state.phase === 'betting'
         && !reducedMotion.matches ? find('#nextHand:has(.next-hand-progress)') : null;
       const returningWagers = !restored && state.phase === 'betting' && Boolean(find('#nextHand'));
+      const enteringPresets = state.phase === 'betting' && (!sameSession || previousPhase !== 'betting');
       const departingOutcome = previousNextHand?.parentElement.cloneNode(true);
       const departingNextHand = departingOutcome?.querySelector('#nextHand');
       if (departingNextHand) {
@@ -602,7 +603,7 @@ const pokerView = (() => {
       outlineResize?.disconnect();
       const seats = state.players.map(seat => tableSeatHTML(seat, state, !tutorial, online?.clock)).join('');
       const controls = controlsHTML(state, {
-        pot, min: game.minRaiseTo(), outgoing, returning: Boolean(departingOutcome), returningWagers, tutorial, online, payouts
+        pot, min: game.minRaiseTo(), outgoing, returning: Boolean(departingOutcome), returningWagers, enteringPresets, tutorial, online, payouts
       });
       const extra = `
    <div class="table-corner table-status" role="status">${statusHTML(state, player, online)}</div>

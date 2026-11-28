@@ -575,8 +575,16 @@
       animation: phone-wagers-exit 165ms ease-in both;
     }
 
-    .table-footer .round-wagers-enter {
+    .table-footer .round-wagers-enter > :not(.raise-presets) {
       animation: phone-wagers-enter 175ms 120ms ease-out both;
+    }
+
+    .table-footer .raise-presets-enter > button {
+      animation: phone-presets-enter 190ms ease-out both;
+    }
+
+    .table-footer .round-wagers-enter .raise-presets-enter > button {
+      animation-delay: 120ms;
     }
 
     .round-transition .round-outcome {
@@ -600,6 +608,11 @@
     @keyframes phone-wagers-enter {
       from { visibility: hidden; opacity: 0; transform: translateX(-36px); }
       to { visibility: visible; opacity: 1; transform: none; }
+    }
+
+    @keyframes phone-presets-enter {
+      from { opacity: 0; translate: 0 20px; }
+      to { opacity: 1; translate: 0 0; }
     }
   }
 
@@ -1176,26 +1189,56 @@
   #game-setup {
     --setup-control: clamp(20px, calc(var(--phone-height) * .093), 40px);
     --setup-gap: clamp(3px, calc(var(--phone-height) * .015), 8px);
-    --setup-column-gap: clamp(8px, calc(var(--phone-width) * .012), 16px);
+    --setup-column-gap: clamp(5px, calc(var(--phone-width) * .01), 13px);
+    --setup-footer-gap: clamp(5px, calc(var(--phone-height) * .054 - 5px), 14px);
     --setup-primary-size: clamp(29px, calc(var(--phone-height) * .127), 54px);
-    width: min(960px, calc(var(--phone-width) - 10px));
+    width: min(960px, calc(var(--phone-width) - 6px));
     height: min(420px, calc(var(--phone-height) - 10px));
-    padding: clamp(6px, calc(var(--phone-height) * .025), 11px) clamp(10px, calc(var(--phone-width) * .016), 18px);
+    max-inline-size: calc(var(--phone-width) - var(--phone-safe-left) - var(--phone-safe-right) - 6px);
+    padding-block: clamp(6px, calc(var(--phone-height) * .025), 11px) clamp(4px, calc(var(--phone-height) * .017), 8px);
+    padding-inline: clamp(9px, calc(var(--phone-width) * .0174), 17px);
     font-size: clamp(10px, calc(var(--phone-height) * .04), 17px);
     scrollbar-width: thin;
     scrollbar-color: #347385 transparent;
   }
 
+  .setup-heading {
+    gap: calc(2 * var(--setup-column-gap) + 3px);
+    margin: 0;
+  }
+
   .setup-heading .setup-brand {
     width: min(30%, calc(var(--phone-height) * .7));
+    margin-inline-start: clamp(5px, calc(var(--phone-width) * .016), 12px);
   }
 
   .setup-heading .sound-icon {
     scale: .85;
   }
 
+  #setup-form {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  }
+
+  .setup-overview {
+    gap: clamp(4px, calc(var(--phone-height) * .023), 10px);
+    padding-block-start: calc(1.15 * var(--setup-control));
+  }
+
   .setup-overview .avatar-portrait-frame {
-    width: min(36%, calc(var(--phone-height) * .37));
+    width: min(35%, calc(var(--phone-height) * .355));
+  }
+
+  .setup-table-options {
+    padding-inline-start: calc(var(--setup-column-gap) + 4px);
+  }
+
+  #game-setup .setup-slider-row {
+    grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+  }
+
+  #game-setup .setup-account {
+    width: 72%;
   }
 
   #game-setup .setup-account-label {
@@ -1207,8 +1250,22 @@
     padding-block: 3px;
   }
 
+  #game-setup .stake-choice {
+    padding-block: 2px;
+  }
+
   #game-setup .setup-actions {
-    gap: var(--setup-gap);
+    gap: var(--setup-footer-gap) var(--setup-column-gap);
+    padding-block-start: var(--setup-footer-gap);
+  }
+
+  #game-setup #open-history,
+  #game-setup .setup-controls {
+    margin-inline: -4px;
+  }
+
+  #game-setup .setup-controls {
+    margin-block-start: calc(var(--setup-footer-gap) - var(--setup-gap));
   }
 
   #game-setup .setup-stake-notice:not(:empty) {
@@ -1233,6 +1290,10 @@
 
   #game-setup fieldset legend {
     margin-block-end: 3px;
+  }
+
+  #game-setup .setup-help legend {
+    margin-block-end: 5px;
   }
 
   #card-back-dialog {
