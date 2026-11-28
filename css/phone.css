@@ -854,8 +854,13 @@
     padding: 1px 8px;
   }
 
-  .felt .pot-label {
+  .felt :is(.pot-chips, .pot-label) {
     font-size: 11px;
+  }
+
+  .felt .pot-chips {
+    block-size: 1em;
+    align-items: flex-end;
   }
 
   .felt .street {
