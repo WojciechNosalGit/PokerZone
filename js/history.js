@@ -70,7 +70,6 @@ const createPokerHistory = (() => {
   return function createHistory(onChange) {
     const database = openDatabase().catch(() => null);
     const hands = new Map();
-    const canChooseFolder = typeof window.showDirectoryPicker === 'function';
     let entries = [];
     let queue = Promise.resolve();
     let directory = null;
@@ -79,7 +78,7 @@ const createPokerHistory = (() => {
     let choosing = false;
 
     function publish() {
-      onChange({ entries, filename, fileState, directoryName: directory?.name, canChooseFolder, storageWarning, choosing });
+      onChange({ entries, filename, fileState, directoryName: directory?.name, storageWarning, choosing });
     }
 
     function merge(records) {
@@ -176,22 +175,17 @@ const createPokerHistory = (() => {
       });
     }
 
-    async function connect(pick) {
-      if (choosing) return;
+    async function resume() {
+      if (choosing || !directory) return;
       choosing = true;
       publish();
       try {
-        // Wywołanie pickera lub prośby o dostęp musi nastąpić podczas kliknięcia.
-        const selected = pick
-          ? await window.showDirectoryPicker({ ...writeAccess, id: 'poker-lab-history' })
-          : directory;
-        if (!selected) return;
-        const permission = pick ? 'granted' : await selected.requestPermission(writeAccess);
+        // Prośba o dostęp musi nastąpić podczas kliknięcia.
+        const permission = await directory.requestPermission(writeAccess);
         await enqueue(async () => {
-          directory = selected;
           if (permission === 'granted') {
             await syncFile();
-            if (fileState === 'active') await persist('settings', store => store.put(selected, directoryKey));
+            if (fileState === 'active') await persist('settings', store => store.put(directory, directoryKey));
           } else {
             fileState = 'permission';
           }
@@ -204,26 +198,6 @@ const createPokerHistory = (() => {
       }
     }
 
-    function download() {
-      const url = URL.createObjectURL(new Blob([encode(hands.values())], { type: 'application/json' }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    async function importFile(file) {
-      const records = decode(await file.text());
-      return enqueue(async () => {
-        const imported = merge(records);
-        if (imported.length) await saveRecords(imported);
-        if (directory && fileState === 'active') await syncFile();
-        publish();
-        return imported.length;
-      });
-    }
-
-    return { add, chooseFolder: () => connect(true), resume: () => connect(false), download, importFile };
+    return { add, resume };
   };
 })();

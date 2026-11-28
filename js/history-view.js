@@ -14,45 +14,16 @@ function createPokerHistoryView(root, history, { online = false } = {}) {
   root.innerHTML = `
     <div class="history-header">
       <h2 id="${root.getAttribute('aria-labelledby')}">${online ? 'Historia rozdań online' : 'Historia'}</h2>
-      ${online ? '' : `<div class="history-buttons">
-        <button class="reset" type="button" id="history-folder" hidden>Wybierz folder zapisu</button>
-        <button class="reset" type="button" id="history-resume" hidden>Wznów zapis</button>
-        <button class="reset" type="button" id="history-import">Importuj JSON</button>
-        <input id="history-import-file" type="file" accept=".json,application/json" hidden>
-        <button class="reset" type="button" id="history-download" disabled>Pobierz JSON</button>
-      </div>`}
+      ${online ? '' : '<button class="reset" type="button" id="history-resume" hidden>Wznów zapis</button>'}
     </div>
-    ${online ? '' : '<p class="hint" id="history-status" role="status">Wczytywanie historii…</p><p class="hint" id="history-import-status" role="status" hidden></p>'}
+    ${online ? '' : '<p class="hint" id="history-status" role="status">Wczytywanie historii…</p>'}
     <div id="${prefix}-entries" class="history-entries"></div>
     <button class="reset history-more" type="button" id="${prefix}-more" hidden>Pokaż starsze rozdania</button>`;
 
   const list = find(`#${prefix}-entries`);
   const more = find(`#${prefix}-more`);
-  const folder = find('#history-folder');
   const resume = find('#history-resume');
-  const download = find('#history-download');
-  const importButton = find('#history-import');
-  const importInput = find('#history-import-file');
-  const importStatus = find('#history-import-status');
-  folder?.addEventListener('click', history.chooseFolder);
   resume?.addEventListener('click', history.resume);
-  download?.addEventListener('click', history.download);
-  importButton?.addEventListener('click', () => importInput.click());
-  importInput?.addEventListener('change', async () => {
-    const file = importInput.files[0];
-    if (!file) return;
-    importButton.disabled = true;
-    try {
-      const count = await history.importFile(file);
-      importStatus.textContent = count ? `Zaimportowano ${money(count)} rozdań.` : 'Plik nie zawiera nowych rozdań.';
-    } catch {
-      importStatus.textContent = 'Nie udało się odczytać historii z wybranego pliku.';
-    } finally {
-      importStatus.hidden = false;
-      importButton.disabled = false;
-      importInput.value = '';
-    }
-  });
   more.addEventListener('click', () => {
     limit += pageSize;
     renderEntries();
@@ -139,26 +110,22 @@ function createPokerHistoryView(root, history, { online = false } = {}) {
   }
 
   return function render(state) {
-    const { entries: nextEntries, filename, directoryName, fileState, choosing, storageWarning, canChooseFolder } = state;
+    const { entries: nextEntries, filename, directoryName, fileState, choosing, storageWarning } = state;
     if (nextEntries !== entries || !list.hasChildNodes()) {
       entries = nextEntries;
       renderEntries();
     }
     if (online) return;
-    folder.hidden = !canChooseFolder;
     resume.hidden = !directoryName || fileState === 'active' || fileState === 'off';
-    folder.disabled = choosing;
     resume.disabled = choosing;
-    download.disabled = entries.length === 0;
 
     const messages = {
-      off: storageWarning ? 'Magazyn historii w przeglądarce jest niedostępny. Możesz pobrać JSON.'
+      off: storageWarning ? 'Magazyn historii w przeglądarce jest niedostępny.'
         : 'Historia zapisuje się automatycznie w tej przeglądarce.',
       active: `Automatyczny zapis do ${directoryName}/${filename}.`,
       permission: 'Przeglądarka prosi o ponowny dostęp do folderu zapisu.',
-      invalid: `Plik ${filename} ma inny format. Wybierz inny folder.`,
-      error: directoryName ? 'Zapis do pliku się nie powiódł. Wznów zapis lub pobierz JSON.'
-        : 'Nie udało się otworzyć folderu. Historię możesz pobrać jako plik JSON.'
+      invalid: `Plik ${filename} ma nieobsługiwany format.`,
+      error: 'Zapis do pliku się nie powiódł.'
     };
     const status = storageWarning && fileState !== 'off'
       ? ' Magazyn historii w przeglądarce jest niedostępny.' : '';

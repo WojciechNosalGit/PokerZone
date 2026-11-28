@@ -75,12 +75,6 @@ button:disabled {
   flex-wrap: wrap;
 }
 
-.history-buttons {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
 .reset {
   background: #25394b;
   border: 1px solid #476078;
@@ -510,8 +504,7 @@ button:disabled {
   }
 
   :where(.hand-history:not([hidden]), .history-hand[open] .history-hand-body,
-    .history-hand[open] .history-opponents .cards, .menu-status:not([hidden]),
-    #history-import-status:not([hidden]), .history-more:not([hidden])) {
+    .history-hand[open] .history-opponents .cards, .menu-status:not([hidden]), .history-more:not([hidden])) {
     animation: content-enter 145ms cubic-bezier(.22,.75,.25,1);
   }
 }
