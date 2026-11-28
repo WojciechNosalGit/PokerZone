@@ -15,6 +15,10 @@ function createPokerHistoryView(root, history, { online = false } = {}) {
     <div class="history-header">
       <h2 id="${root.getAttribute('aria-labelledby')}">${online ? 'Historia rozdań online' : 'Historia'}</h2>
       ${online ? '' : '<button class="reset" type="button" id="history-resume" hidden>Wznów zapis</button>'}
+      <details class="panel-mobile-menu history-menu">
+        <summary aria-label="Opcje historii"><span aria-hidden="true">•••</span></summary>
+        <div class="panel-mobile-menu-content"><button type="button" class="reset history-collapse">Zwiń rozdania</button></div>
+      </details>
     </div>
     ${online ? '' : '<p class="hint" id="history-status" role="status">Wczytywanie historii…</p>'}
     <div id="${prefix}-entries" class="history-entries"></div>
@@ -23,7 +27,17 @@ function createPokerHistoryView(root, history, { online = false } = {}) {
   const list = find(`#${prefix}-entries`);
   const more = find(`#${prefix}-more`);
   const resume = find('#history-resume');
+  const status = find('#history-status');
+  const menu = find('.history-menu');
+  const collapse = find('.history-collapse');
   resume?.addEventListener('click', history.resume);
+  menu.addEventListener('toggle', () => {
+    if (menu.open) collapse.disabled = !list.querySelector('.history-hand[open]');
+  });
+  collapse.addEventListener('click', () => {
+    for (const hand of list.querySelectorAll('.history-hand[open]')) hand.open = false;
+    menu.open = false;
+  });
   more.addEventListener('click', () => {
     limit += pageSize;
     renderEntries();
@@ -57,6 +71,8 @@ function createPokerHistoryView(root, history, { online = false } = {}) {
     const net = hero.endingStack - hero.startingStack;
     const delta = (net > 0 ? '+' : net < 0 ? '−' : '') + money(Math.abs(net)) + ' ż.';
     const date = new Date(hand.finishedAt);
+    const fullTime = date.toLocaleString('pl-PL');
+    const shortTime = date.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
     const actionList = hero.actions.map(action => {
       const amount = action.type === 'raise' ? action.betTo : action.chips;
       const chips = amount > 0 ? ' ' + money(amount) + ' ż.' : '';
@@ -65,7 +81,7 @@ function createPokerHistoryView(root, history, { online = false } = {}) {
     item.innerHTML = `
       <summary>
         <strong>Rozdanie #${hand.handNumber}</strong>
-        <time datetime="${escapeHTML(date.toISOString())}">${date.toLocaleString('pl-PL')}</time>
+        <time datetime="${escapeHTML(date.toISOString())}" aria-label="${escapeHTML(fullTime)}"><span class="history-full-time">${fullTime}</span><span class="history-short-time">${shortTime}</span></time>
         <span class="${net > 0 ? 'history-won' : net < 0 ? 'warn' : ''}">${delta}</span>
       </summary>
       <div class="history-hand-body">
@@ -127,8 +143,9 @@ function createPokerHistoryView(root, history, { online = false } = {}) {
       invalid: `Plik ${filename} ma nieobsługiwany format.`,
       error: 'Zapis do pliku się nie powiódł.'
     };
-    const status = storageWarning && fileState !== 'off'
+    const warning = storageWarning && fileState !== 'off'
       ? ' Magazyn historii w przeglądarce jest niedostępny.' : '';
-    find('#history-status').textContent = `${messages[fileState]}${status}`;
+    status.classList.toggle('history-storage-info', !storageWarning && (fileState === 'off' || fileState === 'active'));
+    status.textContent = `${messages[fileState]}${warning}`;
   };
 }

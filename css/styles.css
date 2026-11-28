@@ -1002,9 +1002,14 @@ button:disabled {
   font-size: 12px;
 }
 
-.history-hand summary span {
+.history-hand summary > span {
   float: right;
   font-weight: 700;
+}
+
+.history-short-time,
+.panel-mobile-menu {
+  display: none;
 }
 
 .history-won {

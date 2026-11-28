@@ -13,6 +13,7 @@ const pokerView = (() => {
   const suitNames = { '♥': 'hearts', '♠': 'spades', '♦': 'diamonds', '♣': 'clubs' };
   const rankLabel = rank => ({ 14: 'A', 13: 'K', 12: 'Q', 11: 'J' })[rank] ?? String(rank);
   const analysisPreference = 'poker-lab-show-analysis';
+  const sessionStatsHelp = 'VPIP: jak często dobrowolnie wchodzisz do puli przed flopem. PFR: jak często podbijasz przed flopem. Boty zaczną lekko dostosowywać decyzje po 4 rozdaniach. Pamięć działa do końca tej sesji.';
   const avatarActionNames = new Map([['check', 'Check'], ['call', 'Call'], ['bet', 'Bet'], ['raise', 'Raise']]);
   const positionNames = {
     BTN: 'Dealer / Button', SB: 'Small Blind', BB: 'Big Blind', 'BTN / SB': 'Dealer / Small Blind',
@@ -560,7 +561,8 @@ const pokerView = (() => {
       }
       const sameSession = previousSessionId === state.sessionId;
       const logScroll = sameSession ? find('.log')?.scrollTop ?? 0 : 0;
-      const focusedControl = ['#showAnalysis', '#table-profile', '#write-chat', '#skip-runout', '#fold', '#tutorial-overview-next'].find(selector => {
+      const showStatsHelp = sameSession && find('.session-stats-help')?.open;
+      const focusedControl = ['#showAnalysis', '#table-profile', '#write-chat', '#skip-runout', '#fold', '#tutorial-overview-next', '#session-stats-info'].find(selector => {
         const control = find(selector);
         return control && control === document.activeElement;
       });
@@ -620,13 +622,20 @@ const pokerView = (() => {
  <div class="table-footer">
    <div class="controls zone-surface">${controls}</div>
  </div>
- </div><aside class="session-panels">${online ? '' : `<section class="panel"><h2>Twój styl gry (ta sesja)</h2>
+ </div><aside class="session-panels">${online ? '' : `<section class="panel session-stats">
+ <div class="session-stats-heading">
+   <h2>Twój styl gry<span class="session-stats-suffix"> (ta sesja)</span></h2>
+   <details class="panel-mobile-menu session-stats-help"${showStatsHelp ? ' open' : ''}>
+     <summary id="session-stats-info" aria-label="Informacje o statystykach">i</summary>
+     <p class="panel-mobile-menu-content">${sessionStatsHelp}</p>
+   </details>
+ </div>
  <div class="statline"><span>Rozdania</span><strong>${stats.hands}</strong></div>
  <div class="statline"><span tabindex="0" data-tooltip="Wynik netto w big blindach na 100 zakończonych rozdań">Wynik sesji</span><strong>${winRate === null ? '—' : formatWinRate(winRate)} BB/100</strong></div>
  <div class="statline"><span>VPIP</span><strong>${percent(stats.vpip)}</strong></div>
  <div class="statline"><span>PFR</span><strong>${percent(stats.pfr)}</strong></div>
  <div class="statline"><span>Raise / Call</span><strong>${stats.raises} / ${stats.calls}</strong></div>
- <p class="hint">VPIP: jak często dobrowolnie wchodzisz do puli przed flopem. PFR: jak często podbijasz przed flopem. Boty zaczną lekko dostosowywać decyzje po 4 rozdaniach. Pamięć działa do końca tej sesji.</p>
+ <p class="hint session-stats-hint">${sessionStatsHelp}</p>
  </section>`}<section class="panel log-panel" data-show-analysis="${!online && showAnalysis}">
  <h2 id="table-actions-title">Akcje przy stole</h2>
  ${online ? '' : `<label class="log-options"><input type="checkbox" id="showAnalysis" ${showAnalysis ? 'checked' : ''}> Pokaż equity i pot odds</label>`}

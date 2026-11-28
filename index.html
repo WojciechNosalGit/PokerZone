@@ -51,9 +51,11 @@
       </div>
     </header>
     <p class="online-table-status" id="online-table-status" role="status" hidden></p>
-    <div id="app" aria-live="polite"></div>
-    <section class="panel hand-history" id="hand-history" aria-labelledby="hand-history-title" hidden></section>
-    <section class="panel hand-history" id="online-hand-history" aria-labelledby="online-hand-history-title" hidden></section>
+    <div class="game-content">
+      <div id="app" aria-live="polite"></div>
+      <section class="panel hand-history" id="hand-history" aria-labelledby="hand-history-title" hidden></section>
+      <section class="panel hand-history" id="online-hand-history" aria-labelledby="online-hand-history-title" hidden></section>
+    </div>
   </main>
   <dialog class="setup-dialog zone-dialog zone-surface" id="game-setup" aria-labelledby="setup-title" closedby="none">
     <span class="dialog-motifs" aria-hidden="true"></span>
