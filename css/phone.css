@@ -188,6 +188,7 @@
   }
 
   .table-footer .controls {
+    --zone-cut: var(--zone-dialog-cut);
     display: grid;
     grid-template:
       'wager actions' minmax(0, 1fr)
@@ -317,10 +318,6 @@
 
   .table-footer .action-grid > button {
     font-size: var(--side-action-font);
-  }
-
-  .table-footer .controls:has(.round-outcome) {
-    --zone-cut: var(--zone-dialog-cut);
   }
 
   .table-footer .round-outcome {
