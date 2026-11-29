@@ -10,6 +10,7 @@ function createPokerEffects(root) {
     check: new Audio('assets/audio/check.wav'),
     chips: new Audio('assets/audio/chips.wav'),
     payout: new Audio('assets/audio/payout.wav'),
+    turnTick: new Audio('assets/audio/turn-tick.wav'),
     loseGame: new Audio('assets/audio/game-loss.wav')
   };
   const deal = pokerGame.dealTiming;
@@ -29,6 +30,7 @@ function createPokerEffects(root) {
   }
   sounds.uiClick.volume = 0.24;
   sounds.dealHit.volume = 0.38;
+  sounds.turnTick.volume = 0.36;
   let enabled = true;
   let previous = null;
 
@@ -434,5 +436,5 @@ function createPokerEffects(root) {
     return payoutEnd;
   }
 
-  return { onChange, onAction, toggleSound, soundEnabled: () => enabled };
+  return { onChange, onAction, playTurnTick: () => play('turnTick'), toggleSound, soundEnabled: () => enabled };
 }

@@ -144,7 +144,9 @@
       setup.querySelector('#open-online').focus({ preventScroll: true });
     }
   });
-  const renderOnline = pokerView.createView(root, online.game, () => openProfile('table'));
+  const renderOnline = pokerView.createView(root, online.game, () => openProfile('table'), {
+    onTurnTick: effects.playTurnTick
+  });
 
   function updateBankroll() {
     const amount = formatAmount(game.getBankroll());

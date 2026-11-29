@@ -10,6 +10,7 @@ const pokerView = (() => {
   const formatWinRate = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero' }).format;
   const formatBigBlinds = value => `${value.toLocaleString('pl-PL', { maximumFractionDigits: 2 })} BB`;
   const defaultRaiseBigBlinds = 3;
+  const turnWarningSeconds = 5;
   const suitNames = { '♥': 'hearts', '♠': 'spades', '♦': 'diamonds', '♣': 'clubs' };
   const rankLabel = rank => ({ 14: 'A', 13: 'K', 12: 'Q', 11: 'J' })[rank] ?? String(rank);
   const analysisPreference = 'poker-lab-show-analysis';
@@ -424,7 +425,7 @@ const pokerView = (() => {
     return name ? `<span class="table-corner hand-status">Układ <strong>${name}</strong></span>` : '';
   }
 
-  function createView(root, game, openProfile, { nextHand = game.startHand, replay, advanceOverview } = {}) {
+  function createView(root, game, openProfile, { nextHand = game.startHand, replay, advanceOverview, onTurnTick } = {}) {
     const find = selector => root.querySelector(selector);
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const outcomeResize = typeof ResizeObserver === 'function'
@@ -438,22 +439,34 @@ const pokerView = (() => {
     let previousSessionId;
     let previousPhase;
     let clockFrame;
+    let clockTurn;
+    let lastClockSecond;
     try {
       showAnalysis = localStorage.getItem(analysisPreference) === 'true';
     } catch {
       // Widoczność można zmienić także wtedy, gdy przeglądarka blokuje zapis preferencji.
     }
 
-    function startClock(clock) {
+    function startClock(clock, { sessionId, handNo, street, actor }) {
+      const turn = `${sessionId}:${handNo}:${street}:${actor}`;
+      if (turn !== clockTurn) {
+        clockTurn = turn;
+        lastClockSecond = turnWarningSeconds + 1;
+      }
       const element = find('.turn-clock');
       if (!element || !clock) return;
       const label = element.querySelector('.turn-clock-label');
       const refresh = () => {
         const remaining = Math.max(0, clock.endsAt - performance.now());
-        const text = Math.ceil(remaining / 1000) + ' s';
+        const seconds = Math.ceil(remaining / 1000);
+        const text = seconds + ' s';
         if (label.textContent !== text) label.textContent = text;
         element.style.setProperty('--time-left', remaining / (clock.seconds * 1000));
-        element.classList.toggle('turn-clock-low', remaining <= 5000);
+        element.classList.toggle('turn-clock-low', seconds <= turnWarningSeconds);
+        if (seconds > 0 && seconds < lastClockSecond) {
+          lastClockSecond = seconds;
+          onTurnTick?.();
+        }
         if (remaining) clockFrame = requestAnimationFrame(refresh);
       };
       refresh();
@@ -577,6 +590,7 @@ const pokerView = (() => {
         outcomeResize?.disconnect();
         previousSessionId = undefined;
         previousPhase = undefined;
+        clockTurn = undefined;
         root.replaceChildren();
         return;
       }
@@ -691,7 +705,7 @@ const pokerView = (() => {
         find('.action-grid').append(departingOutcome);
       }
       bindControls(turn, runningOut, tutorial, online);
-      startClock(online?.clock);
+      if (online) startClock(online.clock, state);
       find('.log').scrollTop = logScroll;
       if (finishingOverview) find('#call').focus({ preventScroll: true });
       else if (focusedControl) find(focusedControl)?.focus({ preventScroll: true });
