@@ -99,6 +99,25 @@
       font-weight: 500;
     }
 
+    #startup-install-arrow {
+      position: absolute;
+      inset: calc(env(safe-area-inset-top, 0px) + 10px) calc(env(safe-area-inset-right, 0px) + 12px) auto auto;
+      inline-size: 32px;
+      block-size: 32px;
+      pointer-events: none;
+    }
+
+    #startup-install-arrow::before {
+      content: "";
+      display: block;
+      inline-size: 22px;
+      block-size: 26px;
+      margin-inline: auto;
+      background: #ffda88;
+      clip-path: polygon(50% 0, 100% 45%, 86% 57%, 60% 32%, 60% 100%, 40% 100%, 40% 32%, 14% 57%, 0 45%);
+      animation: startup-install-point 800ms ease-in-out infinite alternate;
+    }
+
     #startup-retry {
       padding: 7px 13px;
       border: 1px solid #b8833c;
@@ -110,9 +129,11 @@
     }
 
     @keyframes startup-progress { from { width: 5%; } to { width: 88%; } }
+    @keyframes startup-install-point { to { translate: 0 8px; } }
 
     @media (prefers-reduced-motion: reduce) {
       .startup-progress-fill { animation: none; transition: none; }
+      #startup-install-arrow::before { animation: none; }
     }
 
     @media (pointer: coarse) and (max-width: 560px) and (orientation: portrait) {
@@ -122,6 +143,11 @@
         height: 100dvw;
         transform: translateX(100dvw) rotate(90deg);
         transform-origin: top left;
+      }
+
+      #startup-install-arrow {
+        inset: calc(env(safe-area-inset-right, 0px) + 12px) auto auto calc(env(safe-area-inset-top, 0px) + 10px);
+        rotate: -90deg;
       }
     }
   </style>
@@ -175,17 +201,27 @@
       function bindStartupInstall() {
         const button = document.querySelector('#startup-install');
         const status = document.querySelector('#startup-install-status');
+        const arrow = document.querySelector('#startup-install-arrow');
+        const userAgent = navigator.userAgent;
+        const chromeOnAndroid = /\bAndroid\b/.test(userAgent) && (
+          navigator.userAgentData?.brands?.some(({ brand }) => brand === 'Google Chrome')
+          ?? /\bChrome\/[\d.]+ (?:Mobile )?Safari\/[\d.]+$/.test(userAgent)
+        );
         const showInstalled = () => {
           button.hidden = true;
+          arrow.hidden = true;
           status.textContent = 'Otwórz PokerZone z ikony na ekranie głównym.';
         };
         const showInstructions = () => {
-          status.textContent = 'W menu przeglądarki wybierz „Zainstaluj i utwórz skrót” lub „Dodaj do ekranu głównego”.';
+          arrow.hidden = !chromeOnAndroid;
+          const menu = chromeOnAndroid ? 'Chrome ⋮' : 'przeglądarki';
+          status.textContent = `W menu ${menu} wybierz „Zainstaluj i utwórz skrót” lub „Dodaj do ekranu głównego”.`;
         };
         window.addEventListener('appinstalled', showInstalled, { once: true });
         button.addEventListener('click', async () => {
           const prompt = installPrompt;
           installPrompt = undefined;
+          arrow.hidden = true;
           status.textContent = '';
           if (!prompt && typeof navigator.install !== 'function') {
             showInstructions();
@@ -269,6 +305,7 @@
 </head>
 <body>
   <section id="startup-screen" aria-labelledby="startup-status">
+    <span id="startup-install-arrow" aria-hidden="true" hidden></span>
     <div class="startup-content">
       <img src="assets/images/pokerzone-logo.webp" alt="PokerZone" width="768" height="118" fetchpriority="high">
       <div class="startup-progress" aria-hidden="true"><div class="startup-progress-fill"></div></div>
