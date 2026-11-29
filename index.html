@@ -73,8 +73,32 @@
     #startup-screen[data-ready] .startup-progress-fill { width: 100%; animation: none; }
     #startup-screen[data-error] .startup-progress { display: none; }
     #startup-screen[data-entry] :is(.startup-progress, #startup-status),
-    #startup-enter[hidden] { display: none; }
-    #startup-enter { width: min(100%, 260px); }
+    .startup-actions[hidden],
+    #startup-install[hidden],
+    #startup-install-status:empty { display: none; }
+
+    .startup-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .startup-actions > button {
+      flex: 1;
+      min-inline-size: 0;
+      max-inline-size: 260px;
+      min-block-size: 46px;
+      padding-inline: 8px;
+    }
+
+    #startup-install-status {
+      margin: 0;
+      color: #bad2dd;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
     #startup-retry {
       padding: 7px 13px;
       border: 1px solid #b8833c;
@@ -126,6 +150,13 @@
         requestAnimationFrame(waitForScreen);
       });
       let appReady = false;
+      let installPrompt;
+      window.addEventListener('beforeinstallprompt', event => {
+        if (!document.documentElement.hasAttribute('data-game-loading') ||
+            typeof pokerLayout === 'undefined' || !pokerLayout.phone.matches) return;
+        event.preventDefault();
+        installPrompt = event;
+      });
 
       function showStartupError() {
         const screen = document.querySelector('#startup-screen');
@@ -141,11 +172,49 @@
         if (!appReady) showStartupError();
       }, { once: true });
 
+      function bindStartupInstall() {
+        const button = document.querySelector('#startup-install');
+        const status = document.querySelector('#startup-install-status');
+        const showInstalled = () => {
+          button.hidden = true;
+          status.textContent = 'Otwórz PokerZone z ikony na ekranie głównym.';
+        };
+        const showInstructions = () => {
+          status.textContent = 'W menu przeglądarki wybierz „Zainstaluj i utwórz skrót” lub „Dodaj do ekranu głównego”.';
+        };
+        window.addEventListener('appinstalled', showInstalled, { once: true });
+        button.addEventListener('click', async () => {
+          const prompt = installPrompt;
+          installPrompt = undefined;
+          status.textContent = '';
+          if (!prompt && typeof navigator.install !== 'function') {
+            showInstructions();
+            return;
+          }
+
+          button.disabled = true;
+          try {
+            if (prompt) {
+              await prompt.prompt();
+              if ((await prompt.userChoice).outcome === 'accepted') showInstalled();
+            } else {
+              await navigator.install();
+              showInstalled();
+            }
+          } catch {
+            if (!button.hidden) showInstructions();
+          } finally {
+            button.disabled = false;
+          }
+        });
+      }
+
       function waitForEntry(screen, phone) {
         const button = document.querySelector('#startup-enter');
         screen.dataset.entry = '';
         screen.setAttribute('aria-labelledby', button.id);
-        button.hidden = false;
+        button.parentElement.hidden = false;
+        bindStartupInstall();
         button.focus({ preventScroll: true });
 
         return new Promise(resolve => {
@@ -203,7 +272,11 @@
       <img src="assets/images/pokerzone-logo.webp" alt="PokerZone" width="768" height="118" fetchpriority="high">
       <div class="startup-progress" aria-hidden="true"><div class="startup-progress-fill"></div></div>
       <p id="startup-status" role="status">Wczytywanie gry…</p>
-      <button class="zone-art-button zone-start-game" id="startup-enter" type="button" hidden><span class="zone-play-icon" aria-hidden="true"></span>Rozpocznij grę</button>
+      <div class="startup-actions" hidden>
+        <button class="zone-art-button zone-start-game" id="startup-enter" type="button"><span class="zone-play-icon" aria-hidden="true"></span>Rozpocznij grę</button>
+        <button class="zone-art-button" id="startup-install" type="button">Zainstaluj grę</button>
+      </div>
+      <p id="startup-install-status" role="status"></p>
       <button id="startup-retry" type="button" hidden>Spróbuj ponownie</button>
       <noscript>PokerZone wymaga włączonego JavaScriptu.</noscript>
     </div>
