@@ -473,7 +473,7 @@ function createPokerOnline(dialog, { enter, preview, update, leave, onProfile, o
   }
 
   function focusSetupField(field) {
-    if (pokerLayout.isPhoneFullscreen()) back.focus({ preventScroll: true });
+    if (pokerLayout.phone.matches) back.focus({ preventScroll: true });
     else field.focus();
   }
 
@@ -497,12 +497,16 @@ function createPokerOnline(dialog, { enter, preview, update, leave, onProfile, o
     const nick = name.value.trim();
     const playerCount = playersField.valueAsNumber;
     const botCount = botsField.valueAsNumber;
-    if (!nick) { showNotice('Podaj nick.'); name.focus(); return; }
+    if (!nick) { showNotice('Podaj nick.'); pokerTextEntry.edit(name); return; }
     if (mode === 'create' && !validCount(playerCount + botCount)) {
       showNotice('Wybierz od 2 do 8 miejsc łącznie.');
       return;
     }
-    if (mode === 'join' && !roomPattern.test(room)) { showNotice('Wpisz 10-znakowy kod z zaproszenia albo otwórz link zaproszenia.'); roomField.focus(); return; }
+    if (mode === 'join' && !roomPattern.test(room)) {
+      showNotice('Wpisz 10-znakowy kod z zaproszenia albo otwórz link zaproszenia.');
+      pokerTextEntry.edit(roomField);
+      return;
+    }
     setConnecting(true);
     showNotice('Łączymy się z PokerZone…');
     const request = mode === 'create'

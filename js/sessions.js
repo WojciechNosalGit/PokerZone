@@ -81,7 +81,7 @@ function createPokerSessions(dialog, game, confirmAction) {
     showStatus('');
     dialog.returnValue = '';
     dialog.showModal();
-    if (saving && !pokerLayout.isPhoneFullscreen()) {
+    if (saving && !pokerLayout.phone.matches) {
       name.focus();
       name.select();
     } else if (!saving) list.focus();

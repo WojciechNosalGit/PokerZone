@@ -121,7 +121,7 @@ function createPokerProfile(dialog, onSave) {
     draftAvatar = player ? (player.avatarSelected ? player.avatar : '') : profile.avatar;
     showStatus();
     updatePreview();
-    closeButton.autofocus = pokerLayout.isPhoneFullscreen();
+    closeButton.autofocus = pokerLayout.phone.matches;
     name.autofocus = !closeButton.autofocus;
     dialog.showModal();
     form.scrollTop = 0;

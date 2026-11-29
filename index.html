@@ -247,6 +247,7 @@
     })();
   </script>
   <script defer src="js/layout.js"></script>
+  <script defer src="js/text-entry.js"></script>
   <script defer src="js/cards.js"></script>
   <script defer src="js/avatars.js"></script>
   <script defer src="js/chips.js"></script>
@@ -428,8 +429,8 @@
         <button class="zone-art-button" id="online-join" type="button">Dołącz kodem</button>
       </div>
       <form id="online-form" hidden>
-        <div class="zone-field online-name-field"><label for="online-name">Nick przy stole</label><input id="online-name" maxlength="10" required autocomplete="nickname"></div>
-        <div class="zone-field" id="online-join-fields" hidden><label for="online-room">Kod zaproszenia</label><input id="online-room" maxlength="10" spellcheck="false" autocomplete="off" autocapitalize="characters"></div>
+        <div class="zone-field online-name-field"><label for="online-name">Nick przy stole</label><input id="online-name" maxlength="10" required autocomplete="nickname" data-mobile-editor></div>
+        <div class="zone-field" id="online-join-fields" hidden><label for="online-room">Kod zaproszenia</label><input id="online-room" maxlength="10" spellcheck="false" autocomplete="off" autocapitalize="characters" data-mobile-editor></div>
         <div id="online-create-fields" hidden>
           <fieldset class="setup-stakes">
             <legend>Stawka</legend>
@@ -503,7 +504,7 @@
         </div>
         <div class="zone-field" id="session-name-field">
           <label for="session-name">Nazwa sesji</label>
-          <input id="session-name" type="text" maxlength="48" autocomplete="off">
+          <input id="session-name" type="text" maxlength="48" autocomplete="off" data-mobile-editor>
         </div>
         <p class="menu-status" id="session-status" role="status" hidden></p>
         <div class="setup-controls">
@@ -541,7 +542,7 @@
       <div class="profile-intro">
         <div class="profile-name-field">
           <label for="profile-name">Nazwa gracza</label>
-          <input id="profile-name" type="text" maxlength="10" placeholder="Podaj nick" autofocus>
+          <input id="profile-name" type="text" maxlength="10" placeholder="Podaj nick" data-mobile-editor>
         </div>
         <span class="seat-avatar avatar-portrait" id="profile-avatar-preview" role="img" aria-label="Podgląd awatara"></span>
       </div>
@@ -556,7 +557,7 @@
         <header class="zone-dialog-heading">
           <h2 id="table-chat-title"><label for="table-chat-input">Napisz przy stole</label></h2>
         </header>
-        <textarea id="table-chat-input" maxlength="72" rows="2" aria-describedby="table-chat-count" autofocus></textarea>
+        <textarea id="table-chat-input" maxlength="72" rows="2" aria-describedby="table-chat-count" data-mobile-editor></textarea>
         <output id="table-chat-count" for="table-chat-input">0/72</output>
         <div class="setup-controls">
           <button class="zone-art-button" type="submit" id="send-table-chat" disabled>Wyślij</button>
@@ -573,6 +574,14 @@
         <button class="zone-art-button zone-start-game" type="button" id="acknowledgeLoss" autofocus>Rozpocznij nową grę</button>
       </div>
     </div>
+  </dialog>
+  <dialog class="setup-dialog zone-dialog zone-surface" id="mobile-text-editor" aria-labelledby="mobile-text-label">
+    <form class="dialog-content" method="dialog">
+      <label id="mobile-text-label" for="mobile-text-input"></label>
+      <div class="mobile-text-row">
+        <button class="zone-art-button" type="submit">Gotowe</button>
+      </div>
+    </form>
   </dialog>
   <div class="zone-tooltip" id="poker-tooltip" role="tooltip" popover="manual" hidden></div>
 </body>

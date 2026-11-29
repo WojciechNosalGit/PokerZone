@@ -22,10 +22,6 @@ const pokerLayout = (() => {
     return sideways.matches ? { x: document.documentElement.clientWidth - y, y: x } : { x, y };
   }
 
-  function isPhoneFullscreen() {
-    return phone.matches && Boolean(document.fullscreenElement);
-  }
-
   function isStandalone() {
     return standalone.matches || navigator.standalone === true;
   }
@@ -99,5 +95,5 @@ const pokerLayout = (() => {
     });
   }
 
-  return { phone, viewport, bounds, screenPoint, isPhoneFullscreen, isStandalone, setFullscreen, bindFullscreenToggle, bindRangeDragging };
+  return { phone, viewport, bounds, screenPoint, isStandalone, setFullscreen, bindFullscreenToggle, bindRangeDragging };
 })();

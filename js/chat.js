@@ -118,7 +118,7 @@ function createPokerChat(root, dialog, game, onlineTable = () => null) {
     if (pausedGame) game.pause();
     form.reset();
     updateDraft();
-    cancel.autofocus = pokerLayout.isPhoneFullscreen();
+    cancel.autofocus = pokerLayout.phone.matches;
     input.autofocus = !cancel.autofocus;
     dialog.showModal();
   });
