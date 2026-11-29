@@ -15,6 +15,8 @@ function createPokerEffects(root) {
   const deal = pokerGame.dealTiming;
   const runout = pokerGame.runoutTiming;
   const betDuration = 315;
+  const collectDuration = 260;
+  const collectPause = 100;
   const payoutDuration = 490;
   const payoutStagger = 42;
   const potFadeDuration = 150;
@@ -282,6 +284,31 @@ function createPokerEffects(root) {
     void motion.finished.then(removeFlight, removeFlight);
   }
 
+  function collectWagers(stage, potChips, wagers, delay) {
+    const target = centerOf(potChips);
+    return Promise.all(wagers.map(original => {
+      const seat = stage.querySelector(`[data-seat="${original.parentElement.dataset.seat}"]`);
+      if (!seat) return;
+      const wager = original.cloneNode(true);
+      wager.setAttribute('aria-hidden', 'true');
+      seat.append(wager);
+      const chips = wager.querySelector('.chip-scatter');
+      const origin = centerOf(chips);
+      const x = target.x - origin.x;
+      const y = target.y - origin.y;
+      for (const label of wager.querySelectorAll('strong, .all-in-badge')) {
+        label.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, delay, fill: 'forwards' });
+      }
+      const motion = chips.animate([
+        { opacity: 1, transform: 'none' },
+        { offset: .8, opacity: 1, transform: `translate(${x * .8}px, ${y * .8}px) scale(.8)` },
+        { opacity: 0, transform: `translate(${x}px, ${y}px) scale(.7)` }
+      ], { duration: collectDuration, delay, easing: 'ease-in-out' });
+      const removeWager = () => wager.remove();
+      return motion.finished.then(removeWager, removeWager);
+    }));
+  }
+
   function onChange(state, { restored = false, skippedRunout = false, payouts = [], tutorial } = {}) {
     if (!state || state.phase === 'left') {
       previous = null;
@@ -293,6 +320,9 @@ function createPokerEffects(root) {
     const sameSession = previous?.sessionId === state.sessionId;
     const previousHandNo = previous?.handNo;
     const handNumber = tutorial?.number ?? state.handNo;
+    const settlingHand = motionEnabled && !restored && payouts.length && sameSession && previousHandNo === handNumber;
+    const wagers = settlingHand ? previous.wagers : [];
+    const wagerChipCount = settlingHand ? previous.wagerChipCount : 0;
     const newHand = state.phase !== 'gameover'
       && (!previous || previous.sessionId !== state.sessionId || previous.handNo !== handNumber);
     const gameEnded = state.phase === 'gameover'
@@ -321,6 +351,8 @@ function createPokerEffects(root) {
       runoutFrom: state.runoutFrom,
       boardLength: state.board.length,
       contributions: state.players.map(player => player.contributed),
+      wagers: [...stage.querySelectorAll('.seat-wager:has(.chip-scatter)')],
+      wagerChipCount: state.players.reduce((count, player) => count + player.betChips.length, 0),
       folded: state.players.map(player => player.folded),
       allIn: state.players.map(player => player.allIn),
       actions: state.players.map(player => player.lastAction),
@@ -343,9 +375,11 @@ function createPokerEffects(root) {
     } else if (boardChanged || reveals.length) play('cards');
     if (bets.length) play('chips');
     const revealDuration = motionEnabled ? animateShowdown(reveals, startingRunout ? runout.revealDelay : 0) : 0;
-    const payoutDelay = Math.max(revealDuration, animateBoard ? 320 : bets.length ? betDuration : 0);
+    const collectDelay = Math.max(revealDuration, animateBoard ? 320 : bets.length ? betDuration : 0);
+    const payoutDelay = collectDelay + (wagers.length ? collectDuration + collectPause : 0);
     const payoutEnd = motionEnabled && payouts.length
       ? payoutDelay + payoutDuration + (payouts.length - 1) * payoutStagger : 0;
+    if (wagers.length) playOnTable('chips', stage, collectDelay);
     if (payouts.length) playOnTable('payout', stage, payoutDelay);
     if (gameEnded) {
       const delay = payouts.length ? Math.max(payoutEnd, payoutDelay + resultSoundDelay) : 0;
@@ -378,6 +412,15 @@ function createPokerEffects(root) {
       if (marker && source) animateDeal([marker], { source, duration: betDuration - 70, delay: 70 });
     }
     if (payouts.length) {
+      if (wagers.length) {
+        const fullPile = potChips.innerHTML;
+        // The pot records chips in the order they were wagered.
+        const earlierChips = state.potChips.slice(0, state.potChips.length - wagerChipCount);
+        potChips.innerHTML = pokerView.chipPileHTML(earlierChips, 4);
+        void collectWagers(stage, potChips, wagers, collectDelay).then(() => {
+          if (stage.isConnected) potChips.innerHTML = fullPile;
+        });
+      }
       if (payoutDelay > 0) potChips.animate([{ opacity: 1 }, { opacity: 1 }], { duration: payoutDelay });
       stage.querySelector('.pot-display').animate([
         { visibility: 'visible', opacity: 1 },
