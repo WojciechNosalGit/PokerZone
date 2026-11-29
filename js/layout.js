@@ -3,6 +3,7 @@
 const pokerLayout = (() => {
   const phone = matchMedia('(pointer: coarse) and (max-width: 560px), (pointer: coarse) and (max-height: 560px)');
   const sideways = matchMedia('(pointer: coarse) and (max-width: 560px) and (orientation: portrait)');
+  const standalone = matchMedia('(display-mode: standalone)');
 
   function viewport() {
     const { clientWidth, clientHeight } = document.documentElement;
@@ -25,8 +26,12 @@ const pokerLayout = (() => {
     return phone.matches && Boolean(document.fullscreenElement);
   }
 
+  function isStandalone() {
+    return standalone.matches || navigator.standalone === true;
+  }
+
   async function setFullscreen(enabled) {
-    if (!phone.matches || !document.fullscreenEnabled || enabled === Boolean(document.fullscreenElement)) return;
+    if (isStandalone() || !phone.matches || !document.fullscreenEnabled || enabled === Boolean(document.fullscreenElement)) return;
     try {
       if (enabled) await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
       else await document.exitFullscreen();
@@ -40,7 +45,7 @@ const pokerLayout = (() => {
     function update() {
       const active = Boolean(document.fullscreenElement);
       const action = active ? 'Wyłącz pełny ekran' : 'Włącz pełny ekran';
-      button.hidden = !phone.matches || !document.fullscreenEnabled;
+      button.hidden = isStandalone() || !phone.matches || !document.fullscreenEnabled;
       button.setAttribute('aria-label', action);
       button.dataset.tooltip = action;
       label.textContent = active ? 'Zwykły widok' : 'Pełny ekran';
@@ -48,6 +53,7 @@ const pokerLayout = (() => {
     button.addEventListener('click', () => { void setFullscreen(!document.fullscreenElement); });
     document.addEventListener('fullscreenchange', update);
     phone.addEventListener('change', update);
+    standalone.addEventListener('change', update);
     update();
   }
 
@@ -93,5 +99,5 @@ const pokerLayout = (() => {
     });
   }
 
-  return { phone, viewport, bounds, screenPoint, isPhoneFullscreen, setFullscreen, bindFullscreenToggle, bindRangeDragging };
+  return { phone, viewport, bounds, screenPoint, isPhoneFullscreen, isStandalone, setFullscreen, bindFullscreenToggle, bindRangeDragging };
 })();

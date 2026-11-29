@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "PokerZone",
+  "short_name": "PokerZone",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#07131d",
+  "theme_color": "#07131d",
+  "icons": [
+    {
+      "src": "assets/images/app-icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/app-icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}

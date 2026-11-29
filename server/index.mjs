@@ -9,6 +9,7 @@ const types = new Map([
   ['.html', 'text/html; charset=utf-8'],
   ['.css', 'text/css; charset=utf-8'],
   ['.js', 'text/javascript; charset=utf-8'],
+  ['.webmanifest', 'application/manifest+json; charset=utf-8'],
   ['.png', 'image/png'],
   ['.webp', 'image/webp'],
   ['.woff2', 'font/woff2'],
@@ -26,7 +27,7 @@ async function serveSite(request, response) {
 
   const pathname = rawPath === '/' ? '/index.html' : rawPath;
   const type = types.get(extname(pathname));
-  const allowed = pathname === '/index.html'
+  const allowed = pathname === '/index.html' || pathname === '/manifest.webmanifest'
     || /^\/(?:assets|css|js)\/(?:[\w-]+\/)*[\w.-]+$/.test(pathname);
   if (!allowed || !type) { response.writeHead(404).end(); return; }
 

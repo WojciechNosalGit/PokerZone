@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="pokerzone-online-url" content="wss://pokerzone-online.onrender.com/ws">
+  <meta name="theme-color" content="#07131d">
   <title>PokerZone</title>
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/app-icon-192.png">
   <style>
     html[data-game-loading] { background-color: #07131d; color-scheme: dark; }
     html[data-game-loading] body { margin: 0; background: none; }
@@ -167,7 +170,7 @@
         screen.dataset.ready = '';
         for (const link of styles) link.media = 'all';
         await new Promise(resolve => setTimeout(resolve, 120));
-        if (phone.matches) await waitForEntry(screen, phone);
+        if (phone.matches && !pokerLayout.isStandalone()) await waitForEntry(screen, phone);
         screen.remove();
         document.documentElement.removeAttribute('data-game-loading');
         return true;
