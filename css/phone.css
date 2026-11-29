@@ -1197,6 +1197,13 @@
     max-block-size: calc(var(--phone-height) - var(--phone-safe-top) - var(--phone-safe-bottom) - 12px);
   }
 
+  dialog.zone-page-dialog::backdrop {
+    background: var(--zone-page-background);
+    opacity: 1;
+    animation: none;
+    transition-property: display, overlay;
+  }
+
   #mobile-text-editor {
     --dialog-padding: 7px 13px 9px;
     position: fixed;
