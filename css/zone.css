@@ -772,27 +772,31 @@ dialog.zone-surface::after {
   display: none;
 }
 
-.seat-available .available-seat-button {
+.seat-placeholder .seat-info {
   border: 1px dashed #82a3aa;
   background: #15242cea;
   box-shadow: 0 3px 9px #0008;
   color: #d4ebe9;
   font: inherit;
-  font-size: clamp(11px, 1.55cqi, 14px);
+  font-size: clamp(9px, 1.45cqi, 13px);
   font-weight: 700;
   line-height: 1.2;
+}
+
+.seat-placeholder .available-seat-button {
+  font-size: clamp(11px, 1.55cqi, 14px);
   cursor: pointer;
   pointer-events: auto;
 }
 
-.available-seat-button .seat-avatar {
+.seat-placeholder .seat-avatar {
   border: 1px dashed #75949a;
   background: #101c25;
   opacity: .8;
 }
 
-.available-seat-button .seat-avatar::before,
-.available-seat-button .seat-avatar::after {
+.seat-placeholder .seat-avatar::before,
+.seat-placeholder .seat-avatar::after {
   opacity: .32;
 }
 

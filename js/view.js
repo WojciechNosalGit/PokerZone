@@ -194,20 +194,26 @@ const pokerView = (() => {
  </div>`;
   }
 
+  function seatPlaceholderHTML(count, id, selectable = false, busy = false) {
+    const avatar = '<span class="seat-avatar" aria-hidden="true"></span>';
+    const plate = selectable
+      ? `<button class="seat-info available-seat-button" type="button" data-online-seat="${id}" aria-label="Usiądź na miejscu ${id + 1}" ${busy ? 'disabled' : ''}>Usiądź${avatar}</button>`
+      : `<div class="seat-info"><span>Czeka na gracza</span>${avatar}</div>`;
+    return `<section class="table-seat ${seatClass(count, id)} seat-placeholder" data-seat="${id}">
+           <div class="bet-spot"><div class="pocket-space"></div>
+             ${plate}
+             <div class="seat-position" aria-hidden="true"></div><div class="seat-action" aria-hidden="true"></div>
+           </div>
+         </section>`;
+  }
+
   function renderSeatPicker(root, offer, chooseSeat, busy) {
     const { bigBlind, occupants, spots } = offer;
     const state = offer.state ?? { smallBlind: bigBlind / 2, bigBlind, phase: 'idle', board: [], potChips: [],
       players: spots.map((spot, id) => ({ id, name: occupants?.[id]?.name ?? (spot === 'bot' ? 'Bot' : 'Gracz'),
         avatar: occupants?.[id]?.avatar, stack: spot === 'free' ? 0 : pokerGame.buyInFor(bigBlind), bet: 0, contributed: 0, hand: [] })) };
     const seats = state.players.map((player, id) => spots[id] === 'free'
-      ? `<section class="table-seat ${seatClass(spots.length, id)} seat-available" data-seat="${id}">
-           <div class="bet-spot"><div class="pocket-space"></div>
-             <button class="seat-info available-seat-button" type="button" data-online-seat="${id}" aria-label="Usiądź na miejscu ${id + 1}" ${busy ? 'disabled' : ''}>
-               Usiądź<span class="seat-avatar" aria-hidden="true"></span>
-             </button>
-             <div class="seat-position" aria-hidden="true"></div><div class="seat-action" aria-hidden="true"></div>
-           </div>
-         </section>`
+      ? seatPlaceholderHTML(spots.length, id, true, busy)
       : tableSeatHTML(player, state, false, null, true)).join('');
     const pot = state.players.reduce((total, player) => total + player.contributed, 0);
     const markup = feltHTML(state, { pot, seats });
@@ -616,7 +622,9 @@ const pokerView = (() => {
       const finishingOverview = tutorial && !overview && find('.tutorial-overview');
       const percent = count => stats.hands ? Math.round(count / stats.hands * 100) + '%' : '—';
       outcomeResize?.disconnect();
-      const seats = state.players.map(seat => tableSeatHTML(seat, state, !tutorial, online?.clock)).join('');
+      const seats = state.players.map(seat => online && !seat.name
+        ? seatPlaceholderHTML(state.players.length, seat.id)
+        : tableSeatHTML(seat, state, !tutorial, online?.clock)).join('');
       const controls = controlsHTML(state, {
         pot, min: game.minRaiseTo(), outgoing, returning: Boolean(departingOutcome), returningWagers, enteringPresets, tutorial, online, payouts
       });

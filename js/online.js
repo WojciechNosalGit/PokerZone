@@ -142,7 +142,7 @@ function createPokerOnline(dialog, { enter, preview, update, leave, onProfile, o
     setConnecting(false);
     offer = message;
     if (dialog.open) dialog.close();
-    const status = message.spots.includes('free') ? seatNotice || 'Wybierz wolne miejsce.' : 'Ten stół jest już pełny.';
+    const status = message.spots.includes('free') ? seatNotice || 'Wybierz miejsce dla siebie.' : 'Ten stół jest już pełny.';
     preview(offer, chooseSeat, false, status);
   }
 
