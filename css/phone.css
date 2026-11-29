@@ -1204,6 +1204,48 @@
     transition-property: display, overlay;
   }
 
+  /* Keep the setup backdrop while switching between full-size dialogs. */
+  #game-setup[open] ~ dialog.zone-page-dialog::backdrop {
+    background: transparent;
+  }
+
+  :root:has(.zone-page-dialog:not(#game-setup)[open]) #game-setup[open] {
+    filter: opacity(0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      --setup-switch-time: 110ms;
+    }
+
+    #game-setup[open] {
+      transition-property: filter;
+      transition-duration: var(--setup-switch-time);
+    }
+
+    #game-setup[open] ~ dialog.zone-page-dialog[open] {
+      animation-delay: var(--setup-switch-time);
+      animation-fill-mode: backwards;
+    }
+
+    @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+      #game-setup[open] {
+        transition-property: filter, opacity, transform, display, overlay;
+        transition-duration: var(--setup-switch-time), var(--dialog-enter-time), var(--dialog-enter-time),
+          var(--dialog-enter-time), var(--dialog-enter-time);
+        transition-delay: var(--dialog-exit-time), 0s, 0s, 0s, 0s;
+      }
+
+      :root:has(.zone-page-dialog:not(#game-setup)[open]) #game-setup[open] {
+        transition-delay: 0s;
+      }
+
+      #game-setup[open] ~ dialog.zone-page-dialog[open] {
+        transition-delay: var(--setup-switch-time), var(--setup-switch-time), 0s, 0s;
+      }
+    }
+  }
+
   #mobile-text-editor {
     --dialog-padding: 7px 13px 9px;
     position: fixed;

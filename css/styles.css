@@ -455,19 +455,24 @@ button:disabled {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  :root {
+    --dialog-enter-time: 185ms;
+    --dialog-exit-time: 145ms;
+  }
+
   dialog[open] {
-    animation: popup-enter 185ms cubic-bezier(.22,.75,.25,1);
+    animation: popup-enter var(--dialog-enter-time) cubic-bezier(.22,.75,.25,1);
   }
 
   dialog[open]::backdrop {
-    animation: backdrop-enter 185ms ease-out;
+    animation: backdrop-enter var(--dialog-enter-time) ease-out;
   }
 
   @supports (transition-behavior: allow-discrete) and (overlay: auto) {
     dialog, dialog::backdrop {
       opacity: 0;
       transition-property: opacity, transform, display, overlay;
-      transition-duration: 145ms;
+      transition-duration: var(--dialog-exit-time);
       transition-timing-function: ease-in;
       transition-behavior: allow-discrete;
     }
@@ -479,7 +484,7 @@ button:disabled {
     dialog[open], dialog[open]::backdrop {
       opacity: 1;
       animation: none;
-      transition-duration: 185ms;
+      transition-duration: var(--dialog-enter-time);
       transition-timing-function: cubic-bezier(.22,.75,.25,1);
     }
 
