@@ -288,9 +288,13 @@ dialog:is(.zone-dialog, .loss-dialog):has(> .dialog-content) {
   overflow: clip;
 }
 
-dialog[open]:has(> .dialog-content) {
-  display: flex;
+/* Keep the layout in place while the dialog fades out. */
+dialog:is(.profile-dialog, :has(> .dialog-content)) {
   flex-direction: column;
+}
+
+dialog[open]:is(.profile-dialog, :has(> .dialog-content)) {
+  display: flex;
 }
 
 .dialog-content {
@@ -1586,11 +1590,6 @@ dialog.zone-surface::after {
   width: min(640px, calc(100% - 28px));
   padding: 0;
   overflow: hidden;
-}
-
-.profile-dialog[open] {
-  display: flex;
-  flex-direction: column;
 }
 
 .zone-dialog-heading.profile-header {
